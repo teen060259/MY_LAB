@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security+ SY0-701 Practice</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px;line-height:1.5}
+.wrap{max-width:820px;margin:auto}
+.card{background:#1e293b;border-radius:12px;padding:24px;margin-bottom:16px}
+h1{margin-top:0;color:#38bdf8}
+button{background:#0ea5e9;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;margin:4px 4px 4px 0}
+button:hover{background:#0284c7}
+button.secondary{background:#475569}
+button:disabled{opacity:.4;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;background:#334155;margin:8px 0;padding:14px}
+.opt:hover{background:#475569}
+.opt:disabled{opacity:1;cursor:default}
+.opt.selected{outline:2px solid #38bdf8;outline-offset:-2px}
+.opt{overflow-wrap:anywhere;white-space:pre-wrap}
+#answerHint{margin:4px 0 12px}
+.opt.correct{background:#15803d}
+.opt.wrong{background:#b91c1c}
+.explain{background:#0c4a6e;padding:14px;border-radius:8px;margin-top:12px}
+.top{display:flex;justify-content:space-between;color:#94a3b8;font-size:14px}
+.bar{height:8px;background:#334155;border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.bar div{height:100%;background:#38bdf8;transition:width .3s}
+label{display:block;margin:6px 0;cursor:pointer}
+select{padding:6px;border-radius:6px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
+.hidden{display:none}
+.tag{font-size:12px;background:#334155;padding:2px 10px;border-radius:10px}
+.muted{color:#94a3b8}
+hr{border:0;border-top:1px solid #334155;margin:24px 0}
+#question{font-size:18px;font-weight:600;margin:12px 0;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- หน้าเริ่มต้น -->
+<div id="start">
+ <div class="card">
+  <h1>🔐 Security+ SY0-701 Practice</h1>
+
+  <h3>โหมด</h3>
+  <label><input type="radio" name="mode" value="practice" checked> ฝึกซ้อม (เฉลยทันทีทุกข้อ)</label>
+  <label><input type="radio" name="mode" value="exam"> จำลองสอบ (จับเวลา 1 นาที/ข้อ, ดูผลตอนจบ)</label>
+
+  <h3>แหล่งข้อสอบ</h3>
+  <select id="source" onchange="init()">
+    <option value="all">ทั้งหมด</option>
+    <option value="builtin">เฉพาะข้อในตัว</option>
+    <option value="custom">เฉพาะข้อที่นำเข้า</option>
+  </select>
+
+  <h3>จำนวนข้อ</h3>
+  <select id="count">
+    <option value="10">10 ข้อ</option>
+    <option value="20">20 ข้อ</option>
+    <option value="50">50 ข้อ</option>
+    <option value="90">90 ข้อ (เท่าสอบจริง)</option>
+    <option value="all" selected>ทั้งหมด</option>
+  </select>
+
+  <h3>โดเมน</h3>
+  <div id="domains"></div>
+
+  <h3>นำเข้าข้อสอบ (CSV / JSON)</h3>
+  <input type="file" id="importFile" accept=".csv,.json">
+  <p class="muted">JSON รองรับหลายตัวเลือกและหลายคำตอบ (เช่น a: [1,3]); CSV ใช้รูปแบบเดิม</p>
+  <div>
+    <button class="secondary" onclick="exportCustom()">💾 สำรองข้อที่นำเข้า (JSON)</button>
+    <button class="secondary" onclick="clearImported()">🗑 ลบข้อที่นำเข้าทั้งหมด</button>
+  </div>
+  <p id="importInfo" class="muted"></p>
+
+  <button onclick="startQuiz()">▶ เริ่มทำข้อสอบ</button>
+  <button class="secondary" onclick="startQuiz(true)">🔁 ทบทวนข้อที่เคยผิด (<span id="wrongCount">0</span>)</button>
+ </div>
+
+ <div class="card">
+  <h3 style="margin-top:0">📊 ประวัติการทำข้อสอบ</h3>
+  <div id="history"></div>
+  <button class="secondary" onclick="clearHistory()">🗑 ล้างประวัติ</button>
+ </div>
+</div>
+
+<!-- หน้าทำข้อสอบ -->
+<div id="quiz" class="card hidden">
+  <div class="top"><span id="progress"></span><span id="timer"></span></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <span class="tag" id="domainTag"></span>
+  <div id="question"></div>
+  <p id="answerHint" class="muted" aria-live="polite"></p>
+  <div id="options"></div>
+  <button id="confirmBtn" class="hidden" onclick="confirmAnswer()">✓ ยืนยันคำตอบ</button>
+  <div id="explain" class="explain hidden"></div>
+  <br>
+  <button class="secondary" id="prevBtn" onclick="prev()">← ก่อนหน้า</button>
+  <button id="nextBtn" onclick="next()">ถัดไป →</button>
+  <button class="secondary" onclick="if(confirm('ออกจากการทำข้อสอบ? (จะไม่บันทึกประวัติ)')){clearInterval(timer);goHome()}">✖ ออก</button>
+</div>
+
+<!-- หน้าผลลัพธ์ -->
+<div id="result" class="hidden">
+  <div class="card"><div id="score"></div>
+    <table id="domainStats"></table><br>
+    <button onclick="goHome()">🏠 กลับหน้าแรก</button>
+  </div>
+  <div class="card"><h3>📝 ทบทวนข้อที่ผิด</h3><div id="review"></div></div>
+</div>
+
+</div>
+
+<script>
+const DOMAINS={
+ 0:"ไม่ระบุโดเมน",
+ 1:"1.0 General Security Concepts",
+ 2:"2.0 Threats, Vulnerabilities & Mitigations",
+ 3:"3.0 Security Architecture",
+ 4:"4.0 Security Operations",
+ 5:"5.0 Security Program Management & Oversight"
+};
+
+// d = โดเมน, q = คำถาม, o = ตัวเลือก, a = index คำตอบที่ถูก หรือ array ของ index (เริ่มที่ 0), e = คำอธิบาย
+const BUILTIN=[
+// ===== Domain 1 =====
+{d:1,q:"A company installs bollards in front of its main entrance to stop vehicles from ramming the building. Which control category does this represent?",
+ o:["Technical","Managerial","Operational","Physical"],a:3,
+ e:"Bollards เป็นสิ่งกีดขวางทางกายภาพ จึงเป็น <b>Physical control</b> ส่วน Technical = ใช้เทคโนโลยี (firewall), Managerial = นโยบาย/การประเมินความเสี่ยง, Operational = ทำโดยคน (security guard, awareness training)"},
+{d:1,q:"Which of the following provides non-repudiation for an email message?",
+ o:["Symmetric encryption","Hashing","Digital signature","Salting"],a:2,
+ e:"<b>Digital signature</b> เซ็นด้วย private key ของผู้ส่ง ผู้ส่งจึงปฏิเสธไม่ได้ว่าไม่ได้ส่ง (non-repudiation) และยังยืนยัน integrity ได้ด้วย ส่วน hashing อย่างเดียวยืนยันได้แค่ integrity"},
+{d:1,q:"In a Zero Trust architecture, which component makes the decision to grant, deny, or revoke access to a resource?",
+ o:["Policy Enforcement Point","Policy Engine","Data plane","Implicit trust zone"],a:1,
+ e:"<b>Policy Engine</b> เป็นผู้ตัดสินใจ ส่วน Policy Administrator สั่งการตามผลการตัดสิน และ Policy Enforcement Point (PEP) เปิด/ปิดการเชื่อมต่อจริง ทั้ง PE และ PA อยู่ใน Control plane"},
+{d:1,q:"A developer wants to protect stored password hashes against rainbow table attacks. What should be added before hashing?",
+ o:["A salt","A digital certificate","An initialization vector for AES","Steganography"],a:0,
+ e:"<b>Salt</b> คือค่าสุ่มที่เติมเข้าไปในรหัสผ่านก่อน hash ทำให้รหัสผ่านเดียวกันได้ hash ต่างกัน rainbow table ที่คำนวณไว้ล่วงหน้าจึงใช้ไม่ได้ ถ้าใช้คู่กับ key stretching (bcrypt, PBKDF2) จะยิ่งดี"},
+{d:1,q:"Which change management element describes the steps to return a system to its previous state if an update fails?",
+ o:["Impact analysis","Backout plan","Maintenance window","Stakeholder approval"],a:1,
+ e:"<b>Backout plan</b> คือแผนย้อนกลับ (rollback) เมื่อการเปลี่ยนแปลงล้มเหลว เป็นส่วนสำคัญของกระบวนการ Change Management ใน SY0-701"},
+
+// ===== Domain 2 =====
+{d:2,q:"An attacker registers the domain 'g00gle.com' to capture users who mistype the real address. What type of attack is this?",
+ o:["Watering hole","Typosquatting","Pharming","DNS poisoning"],a:1,
+ e:"<b>Typosquatting</b> (URL hijacking) คือการจดโดเมนที่คล้ายของจริงเพื่อรอคนพิมพ์ผิด ส่วน Watering hole คือการเจาะเว็บที่เหยื่อเข้าเป็นประจำ"},
+{d:2,q:"Employees receive text messages claiming to be from their bank, asking them to click a link to verify their account. This is an example of:",
+ o:["Vishing","Whaling","Smishing","Spear phishing"],a:2,
+ e:"<b>Smishing</b> = SMS phishing, <b>Vishing</b> = ทางโทรศัพท์/เสียง, <b>Whaling</b> = เล็งผู้บริหารระดับสูง, <b>Spear phishing</b> = เจาะจงบุคคล/กลุ่ม"},
+{d:2,q:"A web application log shows the input: ' OR 1=1 -- . Which mitigation is MOST effective against this attack?",
+ o:["Web application firewall logging","Parameterized queries","Disabling cookies","TLS encryption"],a:1,
+ e:"นี่คือ <b>SQL injection</b> วิธีป้องกันที่ดีที่สุดคือ <b>Parameterized queries / Prepared statements</b> คู่กับ input validation ส่วน TLS ป้องกันแค่ข้อมูลระหว่างทาง ไม่ได้ป้องกัน injection"},
+{d:2,q:"A former administrator planted code that deletes database records if his account is ever removed from the payroll system. What is this?",
+ o:["Trojan","Rootkit","Logic bomb","Worm"],a:2,
+ e:"<b>Logic bomb</b> คือโค้ดอันตรายที่ทำงานเมื่อเงื่อนไขที่กำหนดเป็นจริง เช่น วันที่หรือเหตุการณ์บางอย่าง มักเป็นฝีมือ insider"},
+{d:2,q:"A user's account logs in from Bangkok and, ten minutes later, from London. Which indicator does this represent?",
+ o:["Impossible travel","Resource consumption","Concurrent session usage only","Blocked content"],a:0,
+ e:"<b>Impossible travel</b> คือการล็อกอินจากสองที่ที่ห่างกันเกินกว่าจะเดินทางทันในเวลานั้น เป็นสัญญาณว่าบัญชีอาจถูกเจาะ (account compromise)"},
+{d:2,q:"Which vulnerability occurs when a program writes more data to a memory location than it can hold, potentially allowing code execution?",
+ o:["Race condition","Buffer overflow","Memory leak","Directory traversal"],a:1,
+ e:"<b>Buffer overflow</b> คือการเขียนข้อมูลเกินขนาด buffer จนทับหน่วยความจำส่วนอื่น อาจนำไปสู่การรันโค้ดของผู้โจมตี ป้องกันได้ด้วย input validation, ASLR และ DEP"},
+
+// ===== Domain 3 =====
+{d:3,q:"In an IaaS cloud model, who is responsible for patching the guest operating system?",
+ o:["The cloud provider","The customer","Both equally","The hypervisor vendor"],a:1,
+ e:"ตาม <b>Shared Responsibility Model</b> ใน IaaS ผู้ให้บริการดูแลฮาร์ดแวร์ เครือข่าย และ hypervisor ส่วน <b>ลูกค้า</b>ดูแล OS, แอปพลิเคชัน และข้อมูล"},
+{d:3,q:"A company needs a recovery site that is fully equipped with current data and can take over operations almost immediately. Which site type is required?",
+ o:["Cold site","Warm site","Hot site","Mobile site"],a:2,
+ e:"<b>Hot site</b> มีครบทั้งอุปกรณ์และข้อมูล พร้อมใช้งานทันที แต่แพงที่สุด Warm site มีอุปกรณ์บางส่วน ส่วน Cold site มีแค่สถานที่และไฟฟ้า"},
+{d:3,q:"Which solution BEST protects data on a laptop if the device is stolen?",
+ o:["Host-based firewall","Full disk encryption","Antivirus","Data loss prevention for email"],a:1,
+ e:"<b>Full Disk Encryption</b> เช่น BitLocker ที่ใช้คู่กับ TPM ปกป้อง data at rest ถ้าเครื่องถูกขโมย คนร้ายจะอ่านข้อมูลไม่ได้"},
+{d:3,q:"Where should an organization place its public-facing web servers to isolate them from the internal network?",
+ o:["Intranet","Screened subnet","Air-gapped network","VLAN for VoIP"],a:1,
+ e:"<b>Screened subnet</b> (เดิมเรียก DMZ) เป็นโซนกลางระหว่างอินเทอร์เน็ตกับเครือข่ายภายใน เหมาะกับเซิร์ฟเวอร์ที่ต้องเปิดให้ภายนอกเข้าถึง"},
+{d:3,q:"Which technique replaces sensitive data, such as a credit card number, with a non-sensitive substitute value that maps back to the original via a secure vault?",
+ o:["Hashing","Masking","Tokenization","Obfuscation"],a:2,
+ e:"<b>Tokenization</b> แทนข้อมูลจริงด้วย token และเก็บข้อมูลจริงไว้ใน token vault นิยมใช้ในระบบชำระเงิน ส่วน Masking คือการซ่อนบางส่วน เช่น ****1234"},
+
+// ===== Domain 4 =====
+{d:4,q:"According to the CompTIA incident response process, which phase comes immediately after analysis?",
+ o:["Eradication","Recovery","Containment","Lessons learned"],a:2,
+ e:"ลำดับคือ Preparation → Detection → Analysis → <b>Containment</b> → Eradication → Recovery → Lessons learned ต้องจำกัดความเสียหายก่อนแล้วค่อยกำจัดต้นเหตุ"},
+{d:4,q:"Which tool aggregates logs from multiple sources, correlates events, and generates alerts in real time?",
+ o:["SIEM","NetFlow","Vulnerability scanner","DLP"],a:0,
+ e:"<b>SIEM</b> (Security Information and Event Management) รวบรวม log จากหลายแหล่ง ทำ correlation และแจ้งเตือน เช่น Splunk, Microsoft Sentinel"},
+{d:4,q:"Which DNS record lists the mail servers authorized to send email on behalf of a domain?",
+ o:["DKIM","DMARC","SPF","MX"],a:2,
+ e:"<b>SPF</b> ระบุว่าเซิร์ฟเวอร์ใดส่งเมลในนามโดเมนได้ <b>DKIM</b> ใช้ลายเซ็นดิจิทัลยืนยันว่าเมลไม่ถูกแก้ไข <b>DMARC</b> กำหนดนโยบายเมื่อ SPF/DKIM ไม่ผ่าน ส่วน MX คือเซิร์ฟเวอร์รับเมล"},
+{d:4,q:"During forensic acquisition, which source should be collected FIRST based on the order of volatility?",
+ o:["Hard drive","CPU registers and cache","Backup tapes","Remote log files"],a:1,
+ e:"Order of volatility เรียงจากหายเร็วที่สุด: <b>CPU registers/cache</b> → RAM → swap/temp → disk → remote logs → archival/backup"},
+{d:4,q:"An employee who has changed departments three times still has access rights from every previous role. What is this called?",
+ o:["Privilege escalation","Permission (privilege) creep","Separation of duties","Implicit deny"],a:1,
+ e:"<b>Privilege creep</b> คือสิทธิ์ที่สะสมเกินจำเป็น แก้ได้ด้วย <b>user access review</b> สม่ำเสมอ และยึดหลัก least privilege"},
+{d:4,q:"Which combination is considered multifactor authentication?",
+ o:["Password and PIN","Password and security question","Fingerprint and retina scan","Password and fingerprint"],a:3,
+ e:"MFA ต้องมาจาก<b>ต่างประเภท</b>กัน: something you know (password) + something you are (fingerprint) ส่วน Password + PIN เป็นประเภทเดียวกัน (knowledge) จึงไม่นับเป็น MFA"},
+{d:4,q:"A vulnerability scanner reports a critical flaw, but manual verification shows the system is not actually vulnerable. This is a:",
+ o:["True positive","False positive","False negative","True negative"],a:1,
+ e:"<b>False positive</b> = แจ้งว่ามีปัญหา แต่จริงๆ ไม่มี <b>False negative</b> = มีปัญหาจริงแต่ไม่แจ้ง ซึ่งอันตรายกว่าเพราะทำให้มองข้ามช่องโหว่"},
+{d:4,q:"Which technology allows a company to enforce security policies, remotely wipe data, and manage apps on employee smartphones?",
+ o:["MDM","NAC","EDR","VPN"],a:0,
+ e:"<b>MDM</b> (Mobile Device Management) ใช้จัดการอุปกรณ์มือถือ บังคับนโยบาย และสั่ง remote wipe ได้ เหมาะกับองค์กรที่ใช้ BYOD/COPE"},
+
+// ===== Domain 5 =====
+{d:5,q:"A server is valued at $100,000. A flood would cause 40% damage, and floods are expected once every two years. What is the ALE?",
+ o:["$40,000","$20,000","$50,000","$80,000"],a:1,
+ e:"SLE = AV × EF = 100,000 × 0.4 = 40,000<br>ARO = 1/2 = 0.5<br><b>ALE = SLE × ARO = 40,000 × 0.5 = $20,000</b>"},
+{d:5,q:"An organization purchases cyber insurance to cover potential losses from a data breach. Which risk strategy is this?",
+ o:["Avoidance","Mitigation","Acceptance","Transference"],a:3,
+ e:"การซื้อประกันคือ <b>Risk transference</b> (โอนความเสี่ยง) ให้บุคคลที่สาม Avoidance = เลิกทำกิจกรรมนั้น, Mitigation = ลดความเสี่ยงด้วย control, Acceptance = ยอมรับความเสี่ยง"},
+{d:5,q:"Which metric defines the maximum amount of data loss, measured in time, that an organization can tolerate?",
+ o:["RTO","RPO","MTTR","MTBF"],a:1,
+ e:"<b>RPO</b> (Recovery Point Objective) = ยอมเสียข้อมูลย้อนหลังได้นานแค่ไหน <b>RTO</b> = ต้องกู้ระบบให้กลับมาภายในเวลาเท่าไร <b>MTTR</b> = เวลาซ่อมเฉลี่ย <b>MTBF</b> = เวลาเฉลี่ยระหว่างความล้มเหลวแต่ละครั้ง"},
+{d:5,q:"Which agreement defines measurable performance expectations, such as 99.9% uptime, between a provider and a customer?",
+ o:["NDA","MOU","SLA","BPA"],a:2,
+ e:"<b>SLA</b> (Service Level Agreement) กำหนดระดับบริการที่วัดผลได้ <b>MOU</b> = ข้อตกลงที่ไม่ผูกมัดตามกฎหมาย <b>NDA</b> = สัญญารักษาความลับ"},
+{d:5,q:"A penetration tester is given full network diagrams, source code, and credentials before testing. What type of test is this?",
+ o:["Unknown environment","Partially known environment","Known environment","Passive reconnaissance"],a:2,
+ e:"<b>Known environment</b> (เดิมเรียก white box) ผู้ทดสอบรู้ข้อมูลทั้งหมด <b>Unknown</b> (black box) ไม่รู้อะไรเลย <b>Partially known</b> (gray box) รู้บางส่วน"}
+];
+BUILTIN.forEach((q,i)=>q.id=i+1);
+
+// ===== ตัวแปรและฟังก์ชันพื้นฐาน =====
+let CUSTOM=[],quiz=[],cur=0,answers=[],mode="practice",timer=null,timeLeft=0;
+let startedAt=0,quizSrc="all",confirmed=[];
+const SRC={all:"ทั้งหมด",builtin:"ในตัว",custom:"นำเข้า",wrong:"ทบทวนข้อผิด"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const getWrong=()=>JSON.parse(localStorage.getItem("secplus_wrong")||"[]");
+const setWrong=a=>localStorage.setItem("secplus_wrong",JSON.stringify([...new Set(a)]));
+const getHist=()=>JSON.parse(localStorage.getItem("secplus_history")||"[]");
+const show=id=>["start","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+const allQ=()=>BUILTIN.concat(CUSTOM);
+const answerKeys=q=>Array.isArray(q.a)?q.a:[q.a];
+const isComplete=(q,ans)=>ans.length===answerKeys(q).length;
+const isCorrect=(q,ans)=>isComplete(q,ans)&&ans.every(i=>q.opts[i]?.ok);
+const choiceLabel=i=>String.fromCharCode(65+i);
+// อนุญาตเฉพาะแท็กจัดรูปแบบพื้นฐาน ไม่ให้ข้อความที่นำเข้ารัน HTML/JavaScript
+const safeExplanation=s=>esc(s||"").replace(/&lt;(\/?(?:b|strong|i|em)|br\s*\/?)&gt;/gi,"<$1>").replace(/\r?\n/g,"<br>");
+function validQuestion(q){
+  if(!q||q.bad||!Number.isInteger(q.d)||q.d<0||q.d>5||typeof q.q!=="string"||!q.q.trim()||
+    !Array.isArray(q.o)||q.o.length<2||q.o.length>26||!q.o.every(t=>typeof t==="string"&&t.trim()))return false;
+  const keys=answerKeys(q);
+  return keys.length>0&&new Set(keys).size===keys.length&&keys.every(i=>Number.isInteger(i)&&i>=0&&i<q.o.length);
+}
+
+function loadCustom(){
+  CUSTOM=JSON.parse(localStorage.getItem("secplus_custom")||"[]");
+  CUSTOM.forEach((q,i)=>q.id="c"+(i+1));
+}
+function getPool(){
+  const s=$("source").value;
+  return s==="builtin"?BUILTIN:s==="custom"?CUSTOM:allQ();
+}
+
+function init(){
+  const unchecked=new Set([...document.querySelectorAll(".dom:not(:checked)")].map(c=>c.value));
+  const pool=getPool();
+  $("domains").innerHTML=Object.entries(DOMAINS)
+    .filter(([k])=>k!=="0"||pool.some(q=>q.d==0))
+    .map(([k,v])=>`<label><input type="checkbox" class="dom" value="${k}" ${unchecked.has(k)?"":"checked"}> ${v} (${pool.filter(q=>q.d==k).length} ข้อ)</label>`).join("");
+  const w=getWrong();
+  $("wrongCount").textContent=allQ().filter(q=>w.includes(q.id)).length;
+  $("importInfo").textContent=`ข้อสอบในตัว ${BUILTIN.length} ข้อ | นำเข้าแล้ว ${CUSTOM.length} ข้อ`;
+  renderHistory();
+}
+
+// ===== ทำข้อสอบ =====
+function startQuiz(onlyWrong=false){
+  mode=document.querySelector('input[name=mode]:checked').value;
+  let pool;
+  if(onlyWrong){
+    const w=getWrong();pool=allQ().filter(q=>w.includes(q.id));
+    if(!pool.length){alert("ยังไม่มีข้อที่เคยตอบผิด 👍");return}
+  }else{
+    const ds=[...document.querySelectorAll(".dom:checked")].map(c=>+c.value);
+    pool=getPool().filter(q=>ds.includes(q.d));
+    if(!pool.length){alert("ไม่มีข้อสอบในตัวเลือกนี้ กรุณาเลือกโดเมน/แหล่งข้อสอบใหม่");return}
+  }
+  const n=$("count").value;
+  quiz=shuffle(pool).slice(0,n==="all"?pool.length:+n)
+       .map(q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,ok:answerKeys(q).includes(i)})))}));
+  answers=quiz.map(()=>[]);confirmed=quiz.map(()=>false);cur=0;
+  startedAt=Date.now();
+  quizSrc=onlyWrong?"wrong":$("source").value;
+  clearInterval(timer);$("timer").textContent="";
+  if(mode==="exam"){timeLeft=quiz.length*60;tick();timer=setInterval(tick,1000)}
+  show("quiz");render();
+}
+
+function tick(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  $("timer").textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;
+  if(timeLeft<=0){clearInterval(timer);alert("หมดเวลา!");finish();return}
+  timeLeft--;
+}
+
+function render(){
+  const q=quiz[cur],ans=answers[cur],required=answerKeys(q).length,multi=required>1;
+  const reveal=mode==="practice"&&confirmed[cur];
+  $("progress").textContent=`ข้อ ${cur+1} / ${quiz.length}`;
+  $("barFill").style.width=((cur+1)/quiz.length*100)+"%";
+  $("domainTag").textContent=DOMAINS[q.d];
+  $("question").textContent=q.q;
+  $("answerHint").textContent=multi?`เลือก ${required} คำตอบ (เลือกแล้ว ${ans.length}/${required})`:"เลือก 1 คำตอบ";
+  $("options").innerHTML="";
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=choiceLabel(i)+". "+o.t;
+    const selected=ans.includes(i);
+    b.setAttribute("aria-pressed",String(selected));
+    if(selected)b.classList.add("selected");
+    if(reveal){b.disabled=true;if(o.ok)b.classList.add("correct");else if(selected)b.classList.add("wrong")}
+    b.onclick=()=>{
+      if(mode==="practice"&&confirmed[cur])return;
+      if(multi){
+        if(selected)answers[cur]=ans.filter(x=>x!==i);
+        else if(ans.length<required)answers[cur]=[...ans,i];
+        else{ $("answerHint").textContent=`เลือกครบ ${required} คำตอบแล้ว กรุณายกเลิกตัวเลือกเดิมก่อน`;return; }
+      }else{
+        answers[cur]=[i];
+        if(mode==="practice")confirmed[cur]=true;
+      }
+      render();
+    };
+    $("options").appendChild(b);
+  });
+  $("confirmBtn").classList.toggle("hidden",mode!=="practice"||!multi||reveal);
+  $("confirmBtn").disabled=!isComplete(q,ans)||reveal;
+  $("explain").classList.toggle("hidden",!reveal);
+  if(reveal)$("explain").innerHTML=(isCorrect(q,ans)?"✅ <b>ถูกต้อง!</b>":"❌ <b>ยังไม่ถูก</b>")+"<br>"+(safeExplanation(q.e)||"(ไม่มีคำอธิบาย)");
+  $("prevBtn").classList.toggle("hidden",mode==="practice");
+  $("prevBtn").disabled=cur===0;
+  $("nextBtn").textContent=cur===quiz.length-1?"ส่งคำตอบ / ดูผล":"ถัดไป →";
+  $("nextBtn").disabled=mode==="practice"&&!confirmed[cur];
+}
+
+function confirmAnswer(){
+  if(mode!=="practice"||confirmed[cur]||!isComplete(quiz[cur],answers[cur]))return;
+  confirmed[cur]=true;render();
+}
+
+function prev(){if(cur>0){cur--;render()}}
+function next(){
+  if(cur<quiz.length-1){cur++;render();return}
+  const blank=answers.filter((a,i)=>!isComplete(quiz[i],a)).length;
+  if(blank&&!confirm(`ยังไม่ได้ตอบหรือตอบไม่ครบ ${blank} ข้อ ต้องการส่งเลยไหม?`))return;
+  finish();
+}
+
+function finish(){
+  clearInterval(timer);
+  let correct=0,wrong=getWrong(),html="";const stat={};
+  quiz.forEach((q,i)=>{
+    const s=stat[q.d]=stat[q.d]||{c:0,t:0};s.t++;
+    const ok=isCorrect(q,answers[i]);
+    if(ok){correct++;s.c++;wrong=wrong.filter(id=>id!==q.id)}
+    else{
+      wrong.push(q.id);
+      html+=`<div class="card" style="background:#0f172a"><b style="white-space:pre-wrap">${esc(q.q)}</b><br>
+        <span style="color:#f87171">คุณตอบ: ${answers[i].length===0?"(ไม่ได้ตอบ)":answers[i].slice().sort((a,b)=>a-b).map(j=>esc(choiceLabel(j)+". "+q.opts[j].t)).join("<br>")}</span><br>
+        <span style="color:#4ade80">เฉลย: ${q.opts.map((o,j)=>o.ok?esc(choiceLabel(j)+". "+o.t):null).filter(Boolean).join("<br>")}</span>
+        ${q.e?`<div class="explain">${safeExplanation(q.e)}</div>`:""}</div>`;
+    }
+  });
+  setWrong(wrong);
+
+  // บันทึกประวัติ (เก็บสูงสุด 200 ครั้ง)
+  const h=getHist();
+  h.unshift({t:Date.now(),mode,src:quizSrc,n:quiz.length,c:correct,
+             sec:Math.round((Date.now()-startedAt)/1000),dom:stat});
+  try{localStorage.setItem("secplus_history",JSON.stringify(h.slice(0,200)))}catch(e){}
+
+  const pct=Math.round(correct/quiz.length*100);
+  $("score").innerHTML=`<h1>${correct} / ${quiz.length} (${pct}%)</h1><p>${
+    pct>=85?"🎉 ยอดเยี่ยม! ระดับนี้พร้อมสอบจริงแล้ว":
+    pct>=70?"👍 ใกล้แล้ว ทบทวนโดเมนที่คะแนนต่ำเพิ่มอีกนิด":
+            "📚 ยังต้องอ่านเพิ่ม ลองโหมดฝึกซ้อมแล้วอ่านคำอธิบายทุกข้อ"}</p>`;
+  $("domainStats").innerHTML="<tr><th>โดเมน</th><th>คะแนน</th></tr>"+
+    Object.keys(stat).sort().map(d=>`<tr><td>${DOMAINS[d]}</td><td>${stat[d].c}/${stat[d].t} (${Math.round(stat[d].c/stat[d].t*100)}%)</td></tr>`).join("");
+  $("review").innerHTML=html||"<p>ไม่มีข้อผิดเลย 👏</p>";
+  show("result");
+}
+
+function goHome(){init();show("start")}
+
+// ===== ประวัติการทำข้อสอบ =====
+function renderHistory(){
+  const h=getHist(),box=$("history");
+  if(!h.length){box.innerHTML='<p class="muted">ยังไม่มีประวัติ ลองทำข้อสอบสักชุดก่อน</p>';return}
+  const p=x=>Math.round(x.c/x.n*100);
+  const avg=Math.round(h.reduce((s,x)=>s+p(x),0)/h.length);
+  const last5=h.slice(0,5),avg5=Math.round(last5.reduce((s,x)=>s+p(x),0)/last5.length);
+  const best=Math.max(...h.map(p));
+  const ds={};
+  h.forEach(x=>Object.entries(x.dom||{}).forEach(([d,v])=>{const a=ds[d]=ds[d]||{c:0,t:0};a.c+=v.c;a.t+=v.t}));
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  const color=v=>v>=85?"#4ade80":v>=70?"#facc15":"#f87171";
+  box.innerHTML=
+   `<p>ทำไปแล้ว <b>${h.length}</b> ครั้ง | เฉลี่ย <b>${avg}%</b> | 5 ครั้งล่าสุด <b>${avg5}%</b> | สูงสุด <b>${best}%</b></p>
+    <h4>ความแม่นยำสะสมรายโดเมน (เรียงจากอ่อนสุด)</h4>
+    <table><tr><th>โดเมน</th><th>ถูก/ทั้งหมด</th><th>%</th></tr>${
+      Object.entries(ds).map(([d,v])=>[d,v,Math.round(v.c/v.t*100)]).sort((a,b)=>a[2]-b[2])
+      .map(([d,v,pc])=>`<tr><td>${DOMAINS[d]||d}</td><td>${v.c}/${v.t}</td><td style="color:${color(pc)}">${pc}%</td></tr>`).join("")
+    }</table>
+    <h4>20 ครั้งล่าสุด</h4>
+    <table><tr><th>วันเวลา</th><th>โหมด</th><th>แหล่ง</th><th>คะแนน</th><th>เวลา</th></tr>${
+      h.slice(0,20).map(x=>`<tr>
+        <td>${new Date(x.t).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}</td>
+        <td>${x.mode==="exam"?"สอบ":"ฝึก"}</td>
+        <td>${SRC[x.src]||x.src}</td>
+        <td style="color:${color(p(x))}">${x.c}/${x.n} (${p(x)}%)</td>
+        <td>${fmt(x.sec)}</td></tr>`).join("")
+    }</table>`;
+}
+
+function clearHistory(){
+  if(confirm("ล้างประวัติการทำข้อสอบทั้งหมด?")){localStorage.removeItem("secplus_history");renderHistory()}
+}
+
+// ===== นำเข้า / สำรอง / ลบ ข้อสอบ =====
+function parseCSV(text){
+  const rows=[];let row=[],f="",inQ=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQ){
+      if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else inQ=false}
+      else f+=c;
+    }
+    else if(c=='"')inQ=true;
+    else if(c==','){row.push(f);f=""}
+    else if(c=='\n'){row.push(f);rows.push(row);row=[];f=""}
+    else if(c!='\r')f+=c;
+  }
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+
+$("importFile").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const text=(await file.text()).replace(/^\uFEFF/,"");
+  let list=[];
+  try{
+    if(file.name.toLowerCase().endsWith(".json")){
+      list=JSON.parse(text);
+      if(!Array.isArray(list))throw new Error("ไฟล์ JSON ต้องเป็น array [ ... ]");
+      list=list.map(q=>q&&typeof q==="object"?{...q,d:+(q.d??0)}:null);
+    }else{
+      list=parseCSV(text)
+        .filter(r=>r.some(c=>c.trim()))                       // ข้ามแถวว่าง
+        .filter(r=>/^[0-5]?$/.test((r[0]||"").trim()))         // ข้ามแถวหัวตาราง
+        .map(r=>{
+          const opts=r.slice(2,6).map(s=>(s||"").trim());
+          const ai="ABCD".indexOf((r[6]||"").trim().toUpperCase());
+          return {d:+((r[0]||"").trim()||0),q:(r[1]||"").trim(),o:opts.filter(Boolean),
+                  a:opts.slice(0,ai).filter(Boolean).length,
+                  e:(r[7]||"").trim(),bad:ai<0||!opts[ai]};
+        });
+    }
+  }catch(err){alert("อ่านไฟล์ไม่ได้: "+err.message);e.target.value="";return}
+
+  const valid=list.filter(validQuestion)
+    .map(q=>({d:q.d,q:q.q,o:q.o,a:q.a,e:typeof q.e==="string"?q.e:""}));
+
+  const saved=JSON.parse(localStorage.getItem("secplus_custom")||"[]");
+  try{
+    localStorage.setItem("secplus_custom",JSON.stringify(saved.concat(valid)));
+  }catch(err){alert("พื้นที่เก็บข้อมูลเต็ม นำเข้าไม่สำเร็จ");e.target.value="";return}
+  loadCustom();init();
+  alert(`นำเข้าสำเร็จ ${valid.length} ข้อ`+
+        (list.length-valid.length?`\nข้าม ${list.length-valid.length} ข้อ (รูปแบบไม่ถูกต้อง)`:""));
+  e.target.value="";
+};
+
+function exportCustom(){
+  if(!CUSTOM.length){alert("ยังไม่มีข้อสอบที่นำเข้า");return}
+  const data=CUSTOM.map(({id,...q})=>q);
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="secplus_backup.json";a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function clearImported(){
+  if(!confirm("ลบข้อสอบที่นำเข้าทั้งหมด?"))return;
+  localStorage.removeItem("secplus_custom");
+  setWrong(getWrong().filter(id=>!String(id).startsWith("c")));
+  loadCustom();init();
+}
+
+loadCustom();
+init();
+</script>
+</body>
+</html>
