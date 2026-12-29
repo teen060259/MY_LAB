@@ -74,6 +74,50 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
  .pbq-table{min-width:810px}.pbq-table th,.pbq-table td{padding:12px}
  .actions button{flex:1;min-width:110px}.top-actions{gap:8px}.top-actions>button{width:100%}
 }
+
+[hidden]{display:none!important}
+.net-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#111e31;padding:18px 12px}
+.network-board{min-width:690px;max-width:980px;margin:auto;display:grid;grid-template-columns:23% 77%;align-items:center;row-gap:0}
+.net-segment{grid-column:2;display:grid;position:relative;padding:0 10px}
+.net-host{min-width:0;display:flex;align-items:center;flex-direction:column;position:relative;padding:9px 8px;gap:7px}
+.net-host .feedback{margin:0;text-align:center}
+.net-host select{max-width:160px;padding:7px 9px;font-size:14px}
+.host-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#20344a;border:1px solid #547088;width:100%;max-width:160px;padding:14px 7px;border-radius:10px;line-height:1.3;color:var(--text)}
+.host-button:hover:not(:disabled){background:#2b4965;border-color:var(--accent)}
+.host-button small{font-size:11px;color:#a8c6db;font-weight:500}
+.server-icon{width:38px;height:55px;display:block;background:#dbe8f0;border:3px solid #7b9db1;border-radius:6px;position:relative;box-shadow:0 2px 6px #0004}
+.server-icon:before{content:"";position:absolute;top:8px;left:6px;right:6px;height:3px;background:#55758e;box-shadow:0 8px #55758e,0 16px #55758e;border-radius:2px}
+.server-icon:after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:10px;height:10px;border:2px solid #55758e;border-radius:50%}
+.net-bus{grid-column:2;padding:0 10px;text-align:center;position:relative;color:#c6daed;font-weight:650;font-size:14px}
+.bus-line{height:16px;border:2px solid #6e91aa;border-top:0;margin:0 auto;display:flex;justify-content:space-between;position:relative}
+.bus-line:after{content:"";position:absolute;left:50%;top:100%;height:12px;border-left:2px solid #6e91aa}
+.bus-line.bottom{transform:rotate(180deg)}
+.bus-tap{height:100%;position:absolute;top:0;border-left:2px solid #6e91aa}
+.net-label{display:block;padding:14px 0 4px}
+.net-label.bottom{padding:4px 0 14px}
+.net-interface{grid-column:2;text-align:center;font-size:13px;color:#8fb3d0;position:relative;height:30px;display:flex;align-items:center;justify-content:center}
+.net-interface:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #6e91aa}
+.net-interface span{position:relative;background:#111e31;padding:0 6px;margin-left:57px}
+.net-middle{grid-column:1/-1;display:grid;grid-template-columns:23% 77%;align-items:center;position:relative}
+.cloud-zone{position:relative;display:flex;align-items:center;justify-content:center;z-index:1}
+.cloud-icon{display:inline-flex;justify-content:center;align-items:center;width:112px;height:55px;background:#147bc5;border:2px solid #6abbee;border-radius:35px;color:white;font-weight:700;font-size:13px}
+.external-line{position:absolute;left:12%;right:38.5%;top:50%;border-top:2px solid #6e91aa;z-index:0}
+.int-c{position:absolute;right:41%;top:calc(50% - 24px);font-size:13px;color:#8fb3d0}
+.firewall-zone{position:relative;display:flex;justify-content:center;z-index:1}
+.firewall-button{background:#48262d;border:1px solid #b76b75;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 20px}
+.firewall-button:hover:not(:disabled){background:#65323c}
+.bricks{width:76px;height:50px;display:block;border:2px solid #e99a98;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0 14px,#7b343a 14px 16px),repeating-linear-gradient(to right,#c85c61 0 23px,#7b343a 23px 25px)}
+.origin-panel{margin:16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:12px;align-items:center;padding:14px;background:#172539;border:1px solid #3b526b;border-radius:10px}
+.origin-panel label{margin:0;font-size:15px}
+.net-hint{margin-bottom:12px}
+.log-dialog{width:min(1100px,calc(100% - 24px));max-height:90vh;max-height:90dvh;padding:0;background:#0b1422;color:var(--text);border:1px solid #64748b;border-radius:12px;box-shadow:0 18px 65px #0009;overflow:hidden}
+.log-dialog::backdrop{background:#020617c9}
+.log-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:#176695}
+.log-header h3{margin:0;overflow-wrap:anywhere}
+.log-header button{min-width:44px;padding:5px 12px;background:#164968}
+.log-content{margin:0;padding:16px;color:#e7eef7;background:#0b1422;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;max-height:calc(90vh - 76px);max-height:calc(90dvh - 76px)}
+@media(max-width:600px){.origin-panel{grid-template-columns:1fr}.net-scroll{padding:10px 4px}.log-content{font-size:12px;padding:12px}.log-header{padding:9px 12px}}
+
 </style>
 </head>
 <body>
@@ -102,8 +146,8 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
       <h2 id="questionTitle"></h2>
       <p id="instructions"></p>
       <p id="sampleNotice" class="notice"></p>
-      <p class="mobile-hint muted">เลื่อนตารางซ้าย–ขวาเพื่ออ่านและเลือกคำตอบครบทุกคอลัมน์</p>
-      <div class="table-scroll" tabindex="0" aria-label="ตารางข้อสอบ PBQ">
+      <p id="tableHint" class="mobile-hint muted">เลื่อนตารางซ้าย–ขวาเพื่ออ่านและเลือกคำตอบครบทุกคอลัมน์</p>
+      <div id="tableLab" class="table-scroll" tabindex="0" aria-label="ตารางข้อสอบ PBQ">
         <table class="pbq-table">
           <colgroup><col style="width:30%"><col style="width:15%"><col style="width:25%"><col style="width:30%"></colgroup>
           <thead>
@@ -116,6 +160,16 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
           </thead>
           <tbody id="questionRows"></tbody>
         </table>
+      </div>
+      <div id="networkLab" hidden>
+        <p class="muted net-hint">คลิกเครื่องหรือ Firewall เพื่อดู Log • เลือกสถานะใต้เครื่องแต่ละเครื่อง • บนมือถือเลื่อนแผนผังซ้าย–ขวาได้</p>
+        <div class="net-scroll" tabindex="0" aria-label="แผนผังเครือข่ายแบบโต้ตอบ">
+          <div class="network-board" id="networkBoard"></div>
+        </div>
+        <div class="origin-panel">
+          <label for="originSelect">เครื่องต้นทางของการติดไวรัส (Origin)</label>
+          <div id="originField"></div>
+        </div>
       </div>
       <div class="progress-row">
         <span id="progressText" role="status" aria-live="polite"></span>
@@ -135,7 +189,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 
     <section class="card" aria-labelledby="importHeading">
       <h2 id="importHeading">นำเข้าชุดข้อสอบ PBQ (JSON)</h2>
-      <p class="muted">รองรับหลายชุด หลายแถว และตัวเลือกแยกตามคอลัมน์ โดยใช้รูปแบบ JSON สำหรับ PBQ โดยเฉพาะ</p>
+      <p class="muted">รองรับชุดแบบตารางและ Network Investigation โดยใช้รูปแบบ JSON สำหรับ PBQ โดยเฉพาะ</p>
       <div class="import-panel">
         <input id="importFile" type="file" accept=".json,application/json" aria-label="เลือกไฟล์ PBQ JSON">
         <button class="secondary" id="sampleBtn" type="button">ดาวน์โหลด JSON ตัวอย่าง</button>
@@ -153,6 +207,10 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
     </section>
   </main>
 </div>
+<dialog id="logDialog" class="log-dialog" aria-labelledby="logTitle">
+  <div class="log-header"><h3 id="logTitle"></h3><button id="closeLog" type="button" aria-label="ปิด Log">✕</button></div>
+  <pre id="logBody" class="log-content" tabindex="0"></pre>
+</dialog>
 <script>
 "use strict";
 const BUILTIN = [{
@@ -169,6 +227,51 @@ const BUILTIN = [{
   ]
 }];
 
+BUILTIN.push({
+  "type": "network",
+  "title": "Lab 02 — Malware Investigation",
+  "instructions": "คุณเป็นผู้ดูแลระบบรักษาความปลอดภัยที่กำลังตรวจสอบการติดไวรัสที่อาจเกิดขึ้นในเครือข่าย ตรวจสอบบันทึกทั้งหมด โดยคลิกที่ Host และ Firewall แล้วระบุเครื่องต้นทางและสถานะของแต่ละ Host",
+  "origin": "192.168.10.22",
+  "originExplanation": "ตามเฉลยต้นฉบับ เครื่อง 192.168.10.22 เป็นต้นทาง เนื่องจากพบว่า svch0st.exe ปิดการสแกนและการอัปเดตตามกำหนดเวลาในช่วง 02:31–02:32 ก่อนการตรวจพบมัลแวร์ในการสแกนช่วงบ่ายของเครื่องอื่น ข้อมูล Firewall ช่วยให้ตรวจสอบการเชื่อมต่อระหว่างเครื่อง แต่ไม่ใช่หลักฐานยืนยันต้นทางเพียงลำพัง",
+  "hosts": [
+    {
+      "ip": "192.168.10.22",
+      "network": "rd",
+      "status": "Infected",
+      "log": "4/17/2019 14:30  Info   Scheduled scan initiated\n4/17/2019 14:31  Info   Checking for update\n4/17/2019 14:32  Info   No update available\n4/17/2019 14:33  Info   Checking for definition update\n4/17/2019 14:34  Info   No definition update available\n4/17/2019 14:35  Info   Scan type = full\n4/17/2019 14:36  Info   Scan start\n4/17/2019 14:37  Info   Scanning system files\n4/17/2019 14:38  Info   Scanning temporary files\n4/17/2019 14:39  Info   Scanning services\n4/17/2019 14:40  Info   Scanning boot sector\n4/17/2019 14:41  Info   Scan complete\n4/17/2019 14:42  Info   Files removed: 0\n4/17/2019 14:43  Info   Files quarantined: 0\n4/17/2019 14:44  Info   Boot sector: clean\n4/17/2019 14:45  Info   Next scheduled scan: 4/18/2019 14:30\n4/18/2019 2:31   Warn   Scheduled scan disabled by process svch0st.exe\n4/18/2019 2:32   Warn   Scheduled update disabled by process svch0st.exe",
+      "explanation": "พบโปรเซส svch0st.exe ปิด Scheduled scan และ Scheduled update จึงจัดเป็นเครื่องติดไวรัสและเป็นต้นทางตามเฉลย"
+    },
+    {
+      "ip": "192.168.10.37",
+      "network": "rd",
+      "status": "Clean",
+      "log": "4/17/2019 14:30  Info   Scheduled scan initiated\n4/17/2019 14:31  Info   Checking for update\n4/17/2019 14:32  Info   No update available\n4/17/2019 14:33  Info   Checking for definition update\n4/17/2019 14:34  Info   No definition update available\n4/17/2019 14:35  Info   Scan type = full\n4/17/2019 14:36  Info   Scan start\n4/17/2019 14:37  Info   Scanning system files\n4/17/2019 14:38  Info   Scanning temporary files\n4/17/2019 14:39  Info   Scanning services\n4/17/2019 14:40  Info   Scanning boot sector\n4/17/2019 14:41  Info   Scan complete\n4/17/2019 14:42  Info   Files removed: 0\n4/17/2019 14:43  Info   Files quarantined: 0\n4/17/2019 14:44  Info   Boot sector: clean\n4/17/2019 14:45  Info   Next scheduled scan: 4/18/2019 14:30\n4/18/2019 14:30  Info   Scheduled scan initiated\n4/18/2019 14:31  Info   Checking for update\n4/18/2019 14:32  Info   No update available\n4/18/2019 14:33  Info   Checking for definition update\n4/18/2019 14:34  Info   Update available v10.2.3.4440\n4/18/2019 14:33  Info   Downloading update\n4/18/2019 14:35  Info   Definition update complete\n4/18/2019 14:35  Info   Scan type = full\n4/18/2019 14:36  Info   Scan start\n4/18/2019 14:37  Info   Scanning system files\n4/18/2019 14:37  Warn   File found svch0st.exe match definition v10.2.3.4440\n4/18/2019 14:37  Warn   File quarantined svch0st.exe\n4/18/2019 14:38  Info   Scanning temporary files\n4/18/2019 14:39  Info   Scanning services\n4/18/2019 14:40  Info   Scanning boot sector\n4/18/2019 14:41  Info   Scan complete\n4/18/2019 14:42  Info   Files removed: 0\n4/18/2019 14:43  Info   Files quarantined: 1\n4/18/2019 14:44  Info   Boot sector: clean\n4/18/2019 14:45  Info   Next scheduled scan: 4/19/2019 14:30",
+      "explanation": "อัปเดต definition สำเร็จ ตรวจพบไฟล์และกักกันสำเร็จ (Files quarantined: 1) จึงตอบ Clean ตามเฉลยของ Lab"
+    },
+    {
+      "ip": "192.168.10.41",
+      "network": "rd",
+      "status": "Infected",
+      "log": "4/17/2019 14:30  Info   Scheduled scan initiated\n4/17/2019 14:31  Info   Checking for update\n4/17/2019 14:32  Info   No update available\n4/17/2019 14:33  Info   Checking for definition update\n4/17/2019 14:34  Info   No definition update available\n4/17/2019 14:35  Info   Scan type = full\n4/17/2019 14:36  Info   Scan start\n4/17/2019 14:37  Info   Scanning system files\n4/17/2019 14:38  Info   Scanning temporary files\n4/17/2019 14:39  Info   Scanning services\n4/17/2019 14:40  Info   Scanning boot sector\n4/17/2019 14:41  Info   Scan complete\n4/17/2019 14:42  Info   Files removed: 0\n4/17/2019 14:43  Info   Files quarantined: 0\n4/17/2019 14:44  Info   Boot sector: clean\n4/17/2019 14:45  Info   Next scheduled scan: 4/18/2019 14:30\n4/18/2019 14:30  Info   Scheduled scan initiated\n4/18/2019 14:31  Info   Checking for update\n4/18/2019 14:32  Info   No update available\n4/18/2019 14:33  Info   Checking for definition update\n4/18/2019 14:34  Error  Unable to reach update server\n4/18/2019 14:35  Info   Scan type = full\n4/18/2019 14:36  Info   Scan start\n4/18/2019 14:37  Info   Scanning system files\n4/18/2019 14:37  Warn   File svch0st.exe match heuristic pattern 0c09488c08d0f3k\n4/18/2019 14:37  Error  Unable to quarantine file svch0st.exe\n4/18/2019 14:38  Info   Scanning temporary files\n4/18/2019 14:39  Info   Scanning services\n4/18/2019 14:40  Info   Scanning boot sector\n4/18/2019 14:41  Info   Scan complete\n4/18/2019 14:42  Info   Files removed: 0\n4/18/2019 14:43  Info   Files quarantined: 0\n4/18/2019 14:43  Warn   File quarantine file\n4/18/2019 14:44  Info   Boot sector: clean\n4/18/2019 14:45  Info   Next scheduled scan: 4/19/2019 14:30",
+      "explanation": "เข้าถึง Update server ไม่ได้ ตรวจพบไฟล์น่าสงสัยด้วย heuristic และไม่สามารถกักกันไฟล์ได้ จึงยังติดไวรัสตามโจทย์"
+    },
+    {
+      "ip": "10.10.9.12",
+      "network": "eng",
+      "status": "Clean",
+      "log": "4/17/2019 14:30  Info   Scheduled scan initiated\n4/17/2019 14:31  Info   Checking for update\n4/17/2019 14:32  Info   No update available\n4/17/2019 14:33  Info   Checking for definition update\n4/17/2019 14:34  Info   No definition update available\n4/17/2019 14:35  Info   Scan type = full\n4/17/2019 14:36  Info   Scan start\n4/17/2019 14:37  Info   Scanning system files\n4/17/2019 14:38  Info   Scanning temporary files\n4/17/2019 14:39  Info   Scanning services\n4/17/2019 14:40  Info   Scanning boot sector\n4/17/2019 14:41  Info   Scan complete\n4/17/2019 14:42  Info   Files removed: 0\n4/17/2019 14:43  Info   Files quarantined: 0\n4/17/2019 14:44  Info   Boot sector: clean\n4/17/2019 14:45  Info   Next scheduled scan: 4/18/2019 14:30\n4/18/2019 14:30  Info   Scheduled scan initiated\n4/18/2019 14:31  Info   Checking for update\n4/18/2019 14:32  Info   No update available\n4/18/2019 14:33  Info   Checking for definition update\n4/18/2019 14:34  Info   Update available v10.2.3.4440\n4/18/2019 14:33  Info   Downloading update\n4/18/2019 14:35  Info   Definition update complete\n4/18/2019 14:35  Info   Scan type = full\n4/18/2019 14:36  Info   Scan start\n4/18/2019 14:37  Info   Scanning system files\n4/18/2019 14:37  Warn   File found svch0st.exe match definition v10.2.3.4440\n4/18/2019 14:37  Warn   File quarantined svch0st.exe\n4/18/2019 14:38  Info   Scanning temporary files\n4/18/2019 14:39  Info   Scanning services\n4/18/2019 14:40  Info   Scanning boot sector\n4/18/2019 14:41  Info   Scan complete\n4/18/2019 14:42  Info   Files removed: 0\n4/18/2019 14:43  Info   Files quarantined: 1\n4/18/2019 14:44  Info   Boot sector: clean\n4/18/2019 14:45  Info   Next scheduled scan: 4/19/2019 14:30",
+      "explanation": "อัปเดต definition สำเร็จและกักกันไฟล์ที่ตรวจพบได้ จึงตอบ Clean ตามเฉลยของ Lab"
+    },
+    {
+      "ip": "10.10.9.18",
+      "network": "eng",
+      "status": "Infected",
+      "log": "4/17/2019 14:30  Info   Scheduled scan initiated\n4/17/2019 14:31  Info   Checking for update\n4/17/2019 14:32  Info   No update available\n4/17/2019 14:33  Info   Checking for definition update\n4/17/2019 14:34  Info   No definition update available\n4/17/2019 14:35  Info   Scan type = full\n4/17/2019 14:36  Info   Scan start\n4/17/2019 14:37  Info   Scanning system files\n4/17/2019 14:38  Info   Scanning temporary files\n4/17/2019 14:39  Info   Scanning services\n4/17/2019 14:40  Info   Scanning boot sector\n4/17/2019 14:41  Info   Scan complete\n4/17/2019 14:42  Info   Files removed: 0\n4/17/2019 14:43  Info   Files quarantined: 0\n4/17/2019 14:44  Info   Boot sector: clean\n4/17/2019 14:45  Info   Next scheduled scan: 4/18/2019 14:30\n4/18/2019 14:30  Info   Scheduled scan initiated\n4/18/2019 14:31  Info   Checking for update\n4/18/2019 14:32  Info   No update available\n4/18/2019 14:33  Info   Checking for definition update\n4/18/2019 14:34  Error  Unable to reach update server\n4/18/2019 14:35  Info   Scan type = full\n4/18/2019 14:36  Info   Scan start\n4/18/2019 14:37  Info   Scanning system files\n4/18/2019 14:37  Warn   File svch0st.exe match heuristic pattern 0c09488c08d0f3k\n4/18/2019 14:37  Error  Unable to quarantine file svch0st.exe\n4/18/2019 14:38  Info   Scanning temporary files\n4/18/2019 14:39  Info   Scanning services\n4/18/2019 14:40  Info   Scanning boot sector\n4/18/2019 14:41  Info   Scan complete\n4/18/2019 14:42  Info   Files removed: 0\n4/18/2019 14:43  Info   Files quarantined: 0\n4/18/2019 14:43  Warn   File quarantine file\n4/18/2019 14:44  Info   Boot sector: clean\n4/18/2019 14:45  Info   Next scheduled scan: 4/19/2019 14:30",
+      "explanation": "ไม่สามารถอัปเดต definition หรือกักกันไฟล์ svch0st.exe ได้ (Files quarantined: 0) จึงยังติดไวรัสตามโจทย์"
+    }
+  ],
+  "firewallLog": "Timestamp           Source         Destination    Destination Port  Application  Action  Client Bytes  Server Bytes\n4/17/2019 16:01:44  10.10.9.18     57.203.54.183  443               ssl          Permit  6953          99427\n4/17/2019 16:01:58  192.168.10.37  57.203.54.221  443               ssl          Permit  9301          199386\n4/17/2019 16:17:06  192.168.10.22  10.10.9.12     135               rpc          Permit  175           1504\n4/17/2019 16:27:36  192.168.10.41  10.10.9.12     445               smbv1        Permit  345           34757\n4/17/2019 16:28:06  10.10.9.12     192.168.10.41  135               rpc          Permit  754           4771\n4/17/2019 16:33:31  10.10.9.18     192.168.10.22  135               rpc          Permit  643           2355\n4/17/2019 16:35:36  192.168.10.37  10.10.9.12     135               smbv2        Permit  649           5644\n4/17/2019 23:58:36  10.10.9.12     192.168.10.41                    icmp         Permit  128           128\n4/17/2019 23:58:43  10.10.9.12     192.168.10.22                    icmp         Permit  128           128\n4/17/2019 23:58:45  10.10.9.12     192.168.10.37                    icmp         Permit  128           128\n4/18/2019 2:31:36   10.10.9.18     192.168.10.41  445               smbv2        Permit  1874          23874\n4/18/2019 2:31:45   192.168.10.22  57.203.55.29   8080              http         Permit  7203          75997\n4/18/2019 2:31:51   10.10.9.18     57.203.56.201  443               ssl          Permit  9953          199730\n4/18/2019 2:31:02   192.168.10.22  57.203.55.234  443               http         Permit  4937          84937\n4/18/2019 2:39:11   192.168.10.41  57.203.53.89   8080              http         Permit  8201          133183\n4/18/2019 2:39:12   10.10.9.18     57.203.55.19   8080              ssl          Permit  1284          9102854\n4/18/2019 2:39:32   192.168.10.37  57.203.56.113  443               ssl          Permit  9341          9938\n4/18/2019 13:37:36  192.168.10.22  10.10.9.18     445               smbv3        Permit  1874          23874\n4/18/2019 13:39:43  192.168.10.22  10.10.9.18     135               rpc          Permit  673           41358\n4/18/2019 13:45:04  10.10.9.18     192.168.10.37  135               rpc          Permit  693           1952\n4/18/2019 13:47:44  10.10.9.12     192.168.10.41  445               smbv3        Permit  482           3505\n4/18/2019 13:52:57  10.10.9.18     192.168.10.22  135               rpc          Permit  545           9063\n4/18/2019 13:53:01  192.168.10.37  10.10.9.12     335               smbv3        Permit  876           8068\n4/18/2019 14:30:04  10.10.9.12     57.203.56.231  443               ssl          Permit  9901          199730\n4/18/2019 14:30:04  192.168.10.37  57.203.56.143  443               ssl          Permit  10092         200938"
+});
 const LS={sets:"secplus_pbq_custom_v1",history:"secplus_pbq_history_v1"};
 const $=id=>document.getElementById(id);
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
@@ -178,6 +281,17 @@ function message(text,kind=""){$("importStatus").textContent=text;$("importStatu
 function cleanText(v,n=4000){return typeof v==="string"&&v.trim()&&v.length<=n?v:null}
 function validatedSet(obj){
   if(!obj||typeof obj!=="object"||Array.isArray(obj)||!cleanText(obj.title,200))return null;
+  if(obj.type==="network"){
+    if(!Array.isArray(obj.hosts)||obj.hosts.length<2||obj.hosts.length>12||!cleanText(obj.firewallLog,100000)||!cleanText(obj.origin,60))return null;
+    const hosts=[];
+    for(const h of obj.hosts){
+      if(!h||!cleanText(h.ip,60)||!["rd","eng"].includes(h.network)||!["Clean","Infected"].includes(h.status)||!cleanText(h.log,100000))return null;
+      hosts.push({ip:h.ip,network:h.network,status:h.status,log:h.log,explanation:typeof h.explanation==="string"?h.explanation.slice(0,4000):""});
+    }
+    if(new Set(hosts.map(h=>h.ip)).size!==hosts.length||!hosts.some(h=>h.ip===obj.origin&&h.status==="Infected"))return null;
+    if(["rd","eng"].some(g=>hosts.filter(h=>h.network===g).length<1||hosts.filter(h=>h.network===g).length>6))return null;
+    return {type:"network",title:obj.title,instructions:cleanText(obj.instructions)||"ตรวจสอบ Log แล้วระบุเครื่องต้นทางและสถานะของแต่ละ Host",origin:obj.origin,originExplanation:typeof obj.originExplanation==="string"?obj.originExplanation.slice(0,4000):"",hosts,firewallLog:obj.firewallLog};
+  }
   const list=(v)=>{
     if(!Array.isArray(v)||v.length<1||v.length>100||v.some(x=>!cleanText(x,300))||new Set(v).size!==v.length)return null;
     return [...v];
@@ -201,7 +315,7 @@ function shuffle(list){
 let custom=readLocal(LS.sets).map(validatedSet).filter(Boolean).slice(0,100);
 let history=readLocal(LS.history).filter(h=>h&&typeof h.title==="string"&&Number.isFinite(h.t)&&Number.isInteger(h.correct)&&Number.isInteger(h.total)&&h.total>0&&h.correct>=0&&h.correct<=h.total).slice(0,100);
 let selected=0, submitted=false, cells=[], startedAt=Date.now();
-let attackOptions=[],mitigationOptions=[];
+let attackOptions=[],mitigationOptions=[],networkAnswers=[];
 function refreshPicker(){
   $("setSelect").replaceChildren();
   [...BUILTIN,...custom].forEach((s,i)=>{const o=node("option",(i<BUILTIN.length?"ตัวอย่าง • ":"นำเข้า • ")+s.title);o.value=String(i);$("setSelect").append(o)});
@@ -220,24 +334,81 @@ function answerSelect(list,label,feedbackId){
   return select;
 }
 function updateProgress(){
-  const total=cells.length*2;
-  const filled=cells.reduce((sum,c)=>sum+Number(!!c.attack.value)+Number(!!c.mitigation.value),0);
+  const isNetwork=currentSet().type==="network";
+  const total=isNetwork?networkAnswers.length:cells.length*2;
+  const filled=isNetwork?networkAnswers.filter(c=>!!c.select.value).length:cells.reduce((sum,c)=>sum+Number(!!c.attack.value)+Number(!!c.mitigation.value),0);
   const percent=total?Math.round(filled/total*100):0;
   $("progressText").textContent="ตอบแล้ว "+filled+" / "+total+" ช่อง";
-  $("totalText").textContent=cells.length+" สถานการณ์";
+  $("totalText").textContent=isNetwork?(total-1)+" Hosts + Origin":cells.length+" สถานการณ์";
   $("progressBar").setAttribute("aria-valuenow",String(percent));
   $("progressFill").style.width=percent+"%";
   $("submitBtn").disabled=submitted||filled!==total;
 }
+function openLog(title,log){
+  $("logTitle").textContent=title;
+  $("logBody").textContent=log;
+  const dialog=$("logDialog");
+  if(!dialog.open)dialog.showModal();
+  $("logBody").scrollTop=0;$("logBody").scrollLeft=0;
+}
+function closeLog(){if($("logDialog").open)$("logDialog").close()}
+function renderNetwork(s){
+  const board=$("networkBoard");board.replaceChildren();
+  $("originField").replaceChildren();
+  const of=node("div","","feedback");of.id="originFeedback";
+  const origin=answerSelect(s.hosts.map(h=>h.ip),"เครื่องต้นทาง",of.id);
+  origin.id="originSelect";
+  $("originField").append(origin,of);
+  networkAnswers.push({select:origin,feedback:of,expected:s.origin,label:"Origin",explanation:s.originExplanation});
+  function group(key,bottom){
+    const hosts=s.hosts.filter(h=>h.network===key);
+    const segment=node("div",undefined,"net-segment");
+    segment.style.gridTemplateColumns="repeat("+hosts.length+",minmax(0,1fr))";
+    hosts.forEach((h)=>{
+      const unit=node("div",undefined,"net-host");
+      const btn=node("button",undefined,"host-button");btn.type="button";btn.setAttribute("aria-label","ดู Log "+h.ip);
+      const icon=node("span",undefined,"server-icon");icon.setAttribute("aria-hidden","true");
+      btn.append(icon,node("span",h.ip),node("small","ดู Log ↗"));
+      btn.addEventListener("click",()=>openLog(h.ip,h.log));
+      const feedback=node("div","","feedback");feedback.id="hostFeedback"+networkAnswers.length;
+      const picker=answerSelect(["Infected","Clean"],"สถานะ "+h.ip,feedback.id);
+      unit.append(btn,picker,feedback);segment.append(unit);
+      networkAnswers.push({select:picker,feedback,expected:h.status,label:h.ip,explanation:h.explanation});
+    });
+    const bus=node("div",undefined,"net-bus"),line=node("div",undefined,"bus-line"+(bottom?" bottom":""));
+    line.style.width=((hosts.length-1)/hosts.length*100)+"%";
+    for(let i=1;i<hosts.length-1;i++){const tap=node("span",undefined,"bus-tap");tap.style.left=(i/(hosts.length-1)*100)+"%";line.append(tap)}
+    if(hosts.length===1){line.style.width="0";line.style.borderRight="0"}
+    const label=node("span",key==="rd"?"R&D Network":"Engineering Network","net-label"+(bottom?" bottom":""));
+    if(bottom)bus.append(label,line);else bus.append(line,label);
+    if(bottom)board.append(bus,segment);else board.append(segment,bus);
+  }
+  function int(name){const a=node("div",undefined,"net-interface");a.append(node("span",name));board.append(a)}
+  group("rd",false);int("Int A");
+  const mid=node("div",undefined,"net-middle"),cloud=node("div",undefined,"cloud-zone"),wallzone=node("div",undefined,"firewall-zone");
+  cloud.append(node("span","Internet","cloud-icon"));
+  const fw=node("button",undefined,"firewall-button");fw.type="button";fw.setAttribute("aria-label","ดู Firewall Log");
+  fw.append(node("span",undefined,"bricks"),node("span","Firewall"),node("small","ดู Log ↗"));
+  fw.addEventListener("click",()=>openLog("Firewall",s.firewallLog));
+  wallzone.append(fw);mid.append(node("div",undefined,"external-line"),node("span","Int C","int-c"),cloud,wallzone);board.append(mid);
+  int("Int B");group("eng",true);
+}
 function render(shuffleOptions=false){
-  const s=currentSet();submitted=false;cells=[];startedAt=Date.now();
-  attackOptions=shuffleOptions?shuffle(s.attacks):[...s.attacks];
-  mitigationOptions=shuffleOptions?shuffle(s.mitigations):[...s.mitigations];
+  const s=currentSet();submitted=false;cells=[];networkAnswers=[];startedAt=Date.now();closeLog();
+  const isNetwork=s.type==="network";
+  $("tableLab").hidden=isNetwork;$("tableHint").hidden=isNetwork;$("networkLab").hidden=!isNetwork;
+  $("shuffleBtn").hidden=isNetwork;
+  if(!isNetwork){
+    attackOptions=shuffleOptions?shuffle(s.attacks):[...s.attacks];
+    mitigationOptions=shuffleOptions?shuffle(s.mitigations):[...s.mitigations];
+  }
   $("questionTitle").textContent=s.title;
   $("instructions").textContent=s.instructions;
   $("sampleNotice").textContent=selected===0?"ชุดสาธิต: อ้างอิงข้อความจากภาพที่ได้รับ แต่ตัวเลือกและเฉลยบางส่วนจัดทำเพื่อฝึกฝน เนื่องจากไม่ได้รับรายการตัวเลือกและเฉลยต้นฉบับครบถ้วน":"";
-  $("sampleNotice").hidden=selected!==0;
+  if(isNetwork&&selected<BUILTIN.length)$("sampleNotice").textContent="ชุดฝึกจากภาพโจทย์ที่ได้รับ — Log ถอดจากภาพเป็นข้อความ";
+  $("sampleNotice").hidden=selected>=BUILTIN.length||(!isNetwork&&selected!==0);
   $("scoreBox").hidden=true;$("reviewItems").replaceChildren();$("questionRows").replaceChildren();
+  if(isNetwork){renderNetwork(s);updateProgress();return}
   s.rows.forEach((r,i)=>{
     const row=node("tr");
     const desc=node("td",r.description,"description");
@@ -260,7 +431,21 @@ function showFeedback(select,feedback,expected){
   feedback.textContent=ok?"✓ ถูกต้อง":"✗ เฉลย: "+expected;
   return ok;
 }
+function gradeNetwork(){
+  if(submitted||networkAnswers.some(c=>!c.select.value))return;
+  submitted=true;let correct=0;
+  $("reviewItems").replaceChildren();
+  networkAnswers.forEach(c=>{
+    correct+=Number(showFeedback(c.select,c.feedback,c.expected));
+    const item=node("div",undefined,"review-item");item.append(node("strong",c.label+" — "+c.expected));
+    if(c.explanation)item.append(node("p",c.explanation));
+    $("reviewItems").append(item);
+  });
+  if(selected<BUILTIN.length)$("reviewItems").append(node("p","หมายเหตุ: Clean ในโจทย์หมายถึงกักกันไฟล์สำเร็จตามเฉลย ไม่ใช่การรับรองว่าเครื่องปลอดภัยทั้งหมดในสถานการณ์จริง","muted"));
+  finishGrade(correct,networkAnswers.length,"ตรวจเครื่องต้นทางและสถานะของ Host ทั้ง "+(networkAnswers.length-1)+" เครื่อง");
+}
 function grade(){
+  if(currentSet().type==="network"){gradeNetwork();return}
   if(submitted||cells.some(c=>!c.attack.value||!c.mitigation.value))return;
   submitted=true;let correct=0,fullRows=0;
   const total=cells.length*2;
@@ -275,10 +460,13 @@ function grade(){
     if(c.data.explanation)item.append(node("p",c.data.explanation));
     $("reviewItems").append(item);
   });
+  finishGrade(correct,total,"ตอบถูกทั้งสองช่อง "+fullRows+" / "+cells.length+" สถานการณ์");
+}
+function finishGrade(correct,total,detail){
   const percent=Math.round(correct/total*100);
   $("scoreValue").textContent=correct+" / "+total;
   $("scorePercent").textContent=percent+"%";
-  $("scoreDetail").textContent="ตอบถูกทั้งสองช่อง "+fullRows+" / "+cells.length+" สถานการณ์";
+  $("scoreDetail").textContent=detail;
   $("scoreBox").hidden=false;
   history.unshift({t:Date.now(),title:currentSet().title,correct,total,seconds:Math.max(0,Math.round((Date.now()-startedAt)/1000))});
   history=history.slice(0,100);
@@ -303,6 +491,8 @@ function downloadJSON(data,name){
   const url=URL.createObjectURL(blob),a=node("a");
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+$("closeLog").addEventListener("click",closeLog);
+$("logDialog").addEventListener("click",event=>{if(event.target===$("logDialog"))closeLog()});
 $("setSelect").addEventListener("change",()=>{selected=Number($("setSelect").value);render()});
 $("shuffleBtn").addEventListener("click",()=>render(true));
 $("resetBtn").addEventListener("click",()=>render());
