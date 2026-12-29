@@ -102,7 +102,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 .cloud-zone{position:relative;display:flex;align-items:center;justify-content:center;z-index:1}
 .cloud-icon{display:inline-flex;justify-content:center;align-items:center;width:112px;height:55px;background:#147bc5;border:2px solid #6abbee;border-radius:35px;color:white;font-weight:700;font-size:13px}
 .external-line{position:absolute;left:12%;right:38.5%;top:50%;border-top:2px solid #6e91aa;z-index:0}
-.int-c{position:absolute;right:41%;top:calc(50% - 24px);font-size:13px;color:#8fb3d0}
+.int-c{position:absolute;left:43%;top:calc(50% - 26px);font-size:13px;color:#a9cce4;z-index:2;background:#111e31;padding:0 4px}
 .firewall-zone{position:relative;display:flex;justify-content:center;z-index:1}
 .firewall-button{background:#48262d;border:1px solid #b76b75;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 20px}
 .firewall-button:hover:not(:disabled){background:#65323c}
@@ -117,6 +117,24 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 .log-header button{min-width:44px;padding:5px 12px;background:#164968}
 .log-content{margin:0;padding:16px;color:#e7eef7;background:#0b1422;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;max-height:calc(90vh - 76px);max-height:calc(90dvh - 76px)}
 @media(max-width:600px){.origin-panel{grid-template-columns:1fr}.net-scroll{padding:10px 4px}.log-content{font-size:12px;padding:12px}.log-header{padding:9px 12px}}
+
+
+.matrix-references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:16px}
+.matrix-ref{border:1px solid #3b526b;border-radius:10px;background:#142237;padding:14px;min-width:0}
+.matrix-ref h3{color:#a9d6f0;font-size:15px;margin:0 0 8px}
+.matrix-ref p{margin:0;color:#dbe6f2;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.matrix-table{min-width:1000px;table-layout:fixed}
+.matrix-table td:first-child{font-weight:650}
+.matrix-table th:first-child{width:20%}
+.matrix-table th,.matrix-table td{padding:12px 10px}
+.matrix-table select{font-size:13px;padding:8px}
+.matrix-steps{display:grid;gap:10px}
+.matrix-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,42%);align-items:center;gap:14px;background:#172539;border:1px solid #3b526b;border-radius:10px;padding:14px}
+.matrix-step .matrix-prompt{font-size:15px;font-weight:550;white-space:pre-wrap;overflow-wrap:anywhere}
+.matrix-step .choice-wrap{min-width:0}
+.matrix-step .choice-wrap label{color:var(--muted);font-size:12px;margin:0 0 5px}
+.matrix-step .choice-wrap select{max-width:100%;font-size:14px}
+@media(max-width:700px){.matrix-step{grid-template-columns:1fr;gap:8px;padding:12px}.matrix-references{gap:8px}.matrix-ref{padding:12px}}
 
 </style>
 </head>
@@ -171,6 +189,10 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
           <div id="originField"></div>
         </div>
       </div>
+      <div id="matrixLab" hidden>
+        <div class="matrix-references" id="matrixReferences"></div>
+        <div id="matrixBody"></div>
+      </div>
       <div class="progress-row">
         <span id="progressText" role="status" aria-live="polite"></span>
         <span id="totalText"></span>
@@ -189,7 +211,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 
     <section class="card" aria-labelledby="importHeading">
       <h2 id="importHeading">นำเข้าชุดข้อสอบ PBQ (JSON)</h2>
-      <p class="muted">รองรับชุดแบบตารางและ Network Investigation โดยใช้รูปแบบ JSON สำหรับ PBQ โดยเฉพาะ</p>
+      <p class="muted">รองรับชุดแบบตาราง, Network Investigation และ Matrix/Sequence โดยใช้รูปแบบ JSON สำหรับ PBQ โดยเฉพาะ</p>
       <div class="import-panel">
         <input id="importFile" type="file" accept=".json,application/json" aria-label="เลือกไฟล์ PBQ JSON">
         <button class="secondary" id="sampleBtn" type="button">ดาวน์โหลด JSON ตัวอย่าง</button>
@@ -272,6 +294,282 @@ BUILTIN.push({
   ],
   "firewallLog": "Timestamp           Source         Destination    Destination Port  Application  Action  Client Bytes  Server Bytes\n4/17/2019 16:01:44  10.10.9.18     57.203.54.183  443               ssl          Permit  6953          99427\n4/17/2019 16:01:58  192.168.10.37  57.203.54.221  443               ssl          Permit  9301          199386\n4/17/2019 16:17:06  192.168.10.22  10.10.9.12     135               rpc          Permit  175           1504\n4/17/2019 16:27:36  192.168.10.41  10.10.9.12     445               smbv1        Permit  345           34757\n4/17/2019 16:28:06  10.10.9.12     192.168.10.41  135               rpc          Permit  754           4771\n4/17/2019 16:33:31  10.10.9.18     192.168.10.22  135               rpc          Permit  643           2355\n4/17/2019 16:35:36  192.168.10.37  10.10.9.12     135               smbv2        Permit  649           5644\n4/17/2019 23:58:36  10.10.9.12     192.168.10.41                    icmp         Permit  128           128\n4/17/2019 23:58:43  10.10.9.12     192.168.10.22                    icmp         Permit  128           128\n4/17/2019 23:58:45  10.10.9.12     192.168.10.37                    icmp         Permit  128           128\n4/18/2019 2:31:36   10.10.9.18     192.168.10.41  445               smbv2        Permit  1874          23874\n4/18/2019 2:31:45   192.168.10.22  57.203.55.29   8080              http         Permit  7203          75997\n4/18/2019 2:31:51   10.10.9.18     57.203.56.201  443               ssl          Permit  9953          199730\n4/18/2019 2:31:02   192.168.10.22  57.203.55.234  443               http         Permit  4937          84937\n4/18/2019 2:39:11   192.168.10.41  57.203.53.89   8080              http         Permit  8201          133183\n4/18/2019 2:39:12   10.10.9.18     57.203.55.19   8080              ssl          Permit  1284          9102854\n4/18/2019 2:39:32   192.168.10.37  57.203.56.113  443               ssl          Permit  9341          9938\n4/18/2019 13:37:36  192.168.10.22  10.10.9.18     445               smbv3        Permit  1874          23874\n4/18/2019 13:39:43  192.168.10.22  10.10.9.18     135               rpc          Permit  673           41358\n4/18/2019 13:45:04  10.10.9.18     192.168.10.37  135               rpc          Permit  693           1952\n4/18/2019 13:47:44  10.10.9.12     192.168.10.41  445               smbv3        Permit  482           3505\n4/18/2019 13:52:57  10.10.9.18     192.168.10.22  135               rpc          Permit  545           9063\n4/18/2019 13:53:01  192.168.10.37  10.10.9.12     335               smbv3        Permit  876           8068\n4/18/2019 14:30:04  10.10.9.12     57.203.56.231  443               ssl          Permit  9901          199730\n4/18/2019 14:30:04  192.168.10.37  57.203.56.143  443               ssl          Permit  10092         200938"
 });
+BUILTIN.push(...[
+  {
+    "type": "matrix",
+    "title": "Lab 03 — Firewall Policy Configuration",
+    "instructions": "คุณเป็น Security Engineer ที่ต้องกำหนด Firewall Policy ให้ระบบ Web Application ใหม่ ใช้ข้อมูล Network Objects และ Security Requirements ด้านล่าง เลือก Source, Destination, Service และ Action ของแต่ละ Rule ให้ตรงตามนโยบาย",
+    "layout": "table",
+    "reference": [
+      {
+        "title": "Network Objects",
+        "body": "Internet — เครือข่ายภายนอก\nDMZ-WEB — 172.16.10.10 (Reverse Proxy)\nAPP — 10.20.20.20 (Application Server)\nDB — 10.20.30.30 (PostgreSQL)\nADMIN-JUMP — 10.20.40.10 (Jump Server)\nUser VLAN — 10.20.50.0/24"
+      },
+      {
+        "title": "Security Requirements",
+        "body": "1. ผู้ใช้งานภายนอกเข้าถึงเว็บไซต์ผ่าน HTTPS ที่ Reverse Proxy เท่านั้น\n2. Reverse Proxy ติดต่อ Application Server ผ่าน TCP 8443\n3. Application Server ติดต่อฐานข้อมูล PostgreSQL ผ่าน TCP 5432\n4. อนุญาต SSH เข้าสู่ Application Server จาก Jump Server เท่านั้น\n5. ปฏิเสธ Traffic ใหม่อื่นทั้งหมด\n\nสมมติ Firewall เป็น Stateful และประมวลผล Rule จากบนลงล่างแบบ First Match; ไม่ต้องสร้าง Rule สำหรับ Return Traffic"
+      }
+    ],
+    "columns": [
+      {
+        "label": "Source",
+        "options": [
+          "Any",
+          "APP — 10.20.20.20",
+          "DB — 10.20.30.30",
+          "DMZ-WEB — 172.16.10.10",
+          "ADMIN-JUMP — 10.20.40.10",
+          "Internet",
+          "User VLAN — 10.20.50.0/24"
+        ]
+      },
+      {
+        "label": "Destination",
+        "options": [
+          "Any",
+          "APP — 10.20.20.20",
+          "DB — 10.20.30.30",
+          "DMZ-WEB — 172.16.10.10",
+          "ADMIN-JUMP — 10.20.40.10",
+          "Internet",
+          "User VLAN — 10.20.50.0/24"
+        ]
+      },
+      {
+        "label": "Service / Port",
+        "options": [
+          "TCP/22",
+          "TCP/80",
+          "TCP/443",
+          "TCP/3389",
+          "TCP/5432",
+          "TCP/8443",
+          "Any"
+        ]
+      },
+      {
+        "label": "Action",
+        "options": [
+          "Deny",
+          "Allow"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "prompt": "Rule 1 — Public web access",
+        "answers": [
+          "Internet",
+          "DMZ-WEB — 172.16.10.10",
+          "TCP/443",
+          "Allow"
+        ],
+        "explanation": "HTTPS ใช้ TCP 443 ในสถานการณ์นี้ เปิดจาก Internet ไปยัง Reverse Proxy ใน DMZ เท่านั้น ไม่เปิดให้เชื่อมต่อ Application Server โดยตรง"
+      },
+      {
+        "prompt": "Rule 2 — Application access",
+        "answers": [
+          "DMZ-WEB — 172.16.10.10",
+          "APP — 10.20.20.20",
+          "TCP/8443",
+          "Allow"
+        ],
+        "explanation": "จำกัดการเข้าถึง Application Server ให้มาจาก Reverse Proxy และใช้พอร์ต 8443 ตามข้อกำหนดเท่านั้น"
+      },
+      {
+        "prompt": "Rule 3 — Database access",
+        "answers": [
+          "APP — 10.20.20.20",
+          "DB — 10.20.30.30",
+          "TCP/5432",
+          "Allow"
+        ],
+        "explanation": "อนุญาต Application Server ติดต่อ PostgreSQL เฉพาะ TCP 5432 ไม่เปิดฐานข้อมูลให้ Internet หรือ User VLAN โดยตรง"
+      },
+      {
+        "prompt": "Rule 4 — Remote administration",
+        "answers": [
+          "ADMIN-JUMP — 10.20.40.10",
+          "APP — 10.20.20.20",
+          "TCP/22",
+          "Allow"
+        ],
+        "explanation": "SSH ใช้ TCP 22 โดยจำกัด Source ให้เป็น Jump Server เท่านั้น สอดคล้องกับหลัก Least Privilege"
+      },
+      {
+        "prompt": "Rule 5 — Default policy",
+        "answers": [
+          "Any",
+          "Any",
+          "Any",
+          "Deny"
+        ],
+        "explanation": "ใช้ Default Deny เป็น Rule สุดท้าย เพื่อปฏิเสธทุก Traffic ใหม่ที่ไม่ตรงกับ Rule อนุญาตก่อนหน้า; Stateful Firewall ติดตาม Return Traffic ที่ได้รับอนุญาตอยู่แล้ว"
+      }
+    ]
+  },
+  {
+    "type": "matrix",
+    "title": "Lab 04 — Incident Response Sequence",
+    "instructions": "จัดลำดับกิจกรรมทั้ง 7 รายการตามวงจร Incident Response แบบดั้งเดิมของ Security+ ตั้งแต่ก่อนเกิดเหตุไปจนถึงหลังปิดเหตุการณ์ เลือกกิจกรรมหนึ่งครั้งต่อขั้นตอน",
+    "layout": "steps",
+    "reference": [
+      {
+        "title": "Incident Scenario",
+        "body": "EDR ตรวจพบไฟล์น่าสงสัยบน File Server และ SIEM แจ้งเตือนการเข้าถึงไฟล์ผิดปกติ ทีม SOC ต้องดำเนินการตาม Incident Response Plan ขององค์กร"
+      },
+      {
+        "title": "ข้อกำหนดสำหรับ Lab",
+        "body": "ใช้ลำดับการฝึกแบบ 7 ขั้นตอนที่แยกการตรวจพบและการวิเคราะห์ออกจากกัน สมมติสามารถวิเคราะห์เบื้องต้นได้โดยไม่ต้องชะลอการควบคุมภัยเร่งด่วน ในเหตุการณ์จริงบางขั้นตอนอาจทำพร้อมกันหรือย้อนกลับได้"
+      }
+    ],
+    "columns": [
+      {
+        "label": "กิจกรรม",
+        "options": [
+          "ตรวจสอบ Alert จาก EDR และ SIEM",
+          "กำจัด Malware และแก้ช่องโหว่",
+          "จัดทำ Playbook และอบรมทีม",
+          "วิเคราะห์ขอบเขตและประเมินผลกระทบ",
+          "แยกเครื่องที่ติดไวรัสออกจาก Network",
+          "ทบทวนเหตุการณ์และปรับปรุง Playbook",
+          "กู้คืนจาก Backup ที่ผ่านการตรวจสอบ"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "prompt": "ขั้นตอนที่ 1",
+        "answers": [
+          "จัดทำ Playbook และอบรมทีม"
+        ],
+        "explanation": "Preparation: เตรียม Incident Response Plan, Playbook, เครื่องมือ และฝึกซ้อมทีมก่อนเกิดเหตุ"
+      },
+      {
+        "prompt": "ขั้นตอนที่ 2",
+        "answers": [
+          "ตรวจสอบ Alert จาก EDR และ SIEM"
+        ],
+        "explanation": "Detection: ตรวจพบสัญญาณผิดปกติและแจ้งเตือนเหตุการณ์ที่อาจเกิดขึ้น"
+      },
+      {
+        "prompt": "ขั้นตอนที่ 3",
+        "answers": [
+          "วิเคราะห์ขอบเขตและประเมินผลกระทบ"
+        ],
+        "explanation": "Analysis: ตรวจสอบหลักฐาน ยืนยันเหตุการณ์ ระบุระบบที่ได้รับผลกระทบ และประเมินความรุนแรง"
+      },
+      {
+        "prompt": "ขั้นตอนที่ 4",
+        "answers": [
+          "แยกเครื่องที่ติดไวรัสออกจาก Network"
+        ],
+        "explanation": "Containment: จำกัดการแพร่กระจายและผลกระทบ โดยคำนึงถึงการเก็บหลักฐานและความต่อเนื่องของบริการ"
+      },
+      {
+        "prompt": "ขั้นตอนที่ 5",
+        "answers": [
+          "กำจัด Malware และแก้ช่องโหว่"
+        ],
+        "explanation": "Eradication: กำจัดมัลแวร์และปิดสาเหตุหรือช่องทางที่ทำให้เกิดเหตุ เพื่อลดโอกาสกลับมาติดซ้ำ"
+      },
+      {
+        "prompt": "ขั้นตอนที่ 6",
+        "answers": [
+          "กู้คืนจาก Backup ที่ผ่านการตรวจสอบ"
+        ],
+        "explanation": "Recovery: กู้คืนบริการจากข้อมูลที่เชื่อถือได้ ทดสอบความปลอดภัย และเฝ้าระวังก่อนกลับสู่การใช้งานเต็มรูปแบบ"
+      },
+      {
+        "prompt": "ขั้นตอนที่ 7",
+        "answers": [
+          "ทบทวนเหตุการณ์และปรับปรุง Playbook"
+        ],
+        "explanation": "Lessons Learned: ทบทวนบทเรียน สาเหตุและการตอบสนอง แล้วปรับปรุงกระบวนการและมาตรการป้องกัน"
+      }
+    ]
+  },
+  {
+    "type": "matrix",
+    "title": "Lab 05 — Identity & Access Management",
+    "instructions": "คุณเป็นผู้ดูแล IAM ในองค์กร เลือกหลักการหรือกลไกการควบคุมสิทธิ์ที่ตรงกับเงื่อนไขของแต่ละสถานการณ์มากที่สุด โดยพิจารณาความแตกต่างของแต่ละ Control",
+    "layout": "steps",
+    "reference": [
+      {
+        "title": "Organization Scenario",
+        "body": "องค์กรมีผู้ใช้งานทั่วไป ผู้ดูแลระบบ พนักงานการเงิน และผู้รับเหมาภายนอก ต้องปรับนโยบายการเข้าถึงให้รัดกุมและลดความเสี่ยงจากการใช้สิทธิ์เกินความจำเป็น"
+      }
+    ],
+    "columns": [
+      {
+        "label": "Access Control",
+        "options": [
+          "ABAC (Attribute-Based Access Control)",
+          "MFA (Multifactor Authentication)",
+          "RBAC (Role-Based Access Control)",
+          "DAC (Discretionary Access Control)",
+          "JIT (Just-in-Time Access)",
+          "Separation of Duties",
+          "Least Privilege",
+          "Access Review",
+          "SSO (Single Sign-On)",
+          "MAC (Mandatory Access Control)"
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "prompt": "ผู้ใช้ใหม่ได้รับสิทธิ์จากกลุ่ม Job Role เช่น Finance Analyst และ HR Officer โดยไม่ต้องกำหนด ACL รายบุคคล",
+        "answers": [
+          "RBAC (Role-Based Access Control)"
+        ],
+        "explanation": "RBAC กำหนดสิทธิ์ตามบทบาทงาน ช่วยจัดการสิทธิ์ของกลุ่มผู้ใช้ได้สม่ำเสมอ"
+      },
+      {
+        "prompt": "ระบบอนุญาตเข้าถึงข้อมูลจากเงื่อนไขร่วมกัน เช่น แผนกของผู้ใช้ ระดับความลับของเอกสาร สถานะอุปกรณ์ และสถานที่เชื่อมต่อ",
+        "answers": [
+          "ABAC (Attribute-Based Access Control)"
+        ],
+        "explanation": "ABAC พิจารณาคุณลักษณะของผู้ใช้ ทรัพยากร การดำเนินการ และสภาพแวดล้อมเพื่อประกอบการตัดสินใจ"
+      },
+      {
+        "prompt": "ผู้ดูแลระบบต้องขอสิทธิ์ Administrator ผ่านการอนุมัติ โดยสิทธิ์สูงจะหมดอายุอัตโนมัติภายใน 60 นาที",
+        "answers": [
+          "JIT (Just-in-Time Access)"
+        ],
+        "explanation": "JIT ให้สิทธิ์เมื่อจำเป็นในระยะเวลาที่กำหนดและเพิกถอนเมื่อหมดเวลา ลดเวลาที่บัญชีมีสิทธิ์สูง"
+      },
+      {
+        "prompt": "ผู้สร้างคำขอจ่ายเงินต้องเป็นคนละคนกับผู้อนุมัติรายการจ่ายเงิน ระบบไม่อนุญาตให้คนเดียวทำทั้งสองหน้าที่",
+        "answers": [
+          "Separation of Duties"
+        ],
+        "explanation": "Separation of Duties แยกความรับผิดชอบที่ขัดแย้งกันระหว่างบุคคล ลดความเสี่ยงจากการทุจริตหรือการใช้สิทธิ์ในทางมิชอบ"
+      },
+      {
+        "prompt": "ผู้ใช้ต้องเข้าสู่ระบบด้วยรหัสผ่านและ Security Key ที่ลงทะเบียนไว้",
+        "answers": [
+          "MFA (Multifactor Authentication)"
+        ],
+        "explanation": "MFA ใช้ปัจจัยยืนยันตัวตนต่างประเภท เช่น สิ่งที่รู้ (รหัสผ่าน) และสิ่งที่มี (Security Key)"
+      },
+      {
+        "prompt": "ผู้รับเหมาที่ต้องอ่านรายงานได้รับสิทธิ์ Read-only เฉพาะโฟลเดอร์ที่จำเป็นต่อการทำงาน ไม่ได้รับสิทธิ์แก้ไขหรือลบ",
+        "answers": [
+          "Least Privilege"
+        ],
+        "explanation": "Least Privilege คือการให้สิทธิ์เท่าที่จำเป็นต่อหน้าที่ ไม่ให้สิทธิ์เกินความจำเป็น"
+      },
+      {
+        "prompt": "ทุกไตรมาสเจ้าของระบบต้องตรวจสอบสิทธิ์บัญชีที่มีอยู่และรับรองหรือยกเลิกสิทธิ์ของพนักงานที่ไม่จำเป็นแล้ว",
+        "answers": [
+          "Access Review"
+        ],
+        "explanation": "Access Review ตรวจทานสิทธิ์เป็นระยะเพื่อค้นหาและเพิกถอนสิทธิ์ที่หมดความจำเป็น ลด Privilege Creep"
+      }
+    ]
+  }
+]);
 const LS={sets:"secplus_pbq_custom_v1",history:"secplus_pbq_history_v1"};
 const $=id=>document.getElementById(id);
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
@@ -296,6 +594,24 @@ function validatedSet(obj){
     if(!Array.isArray(v)||v.length<1||v.length>100||v.some(x=>!cleanText(x,300))||new Set(v).size!==v.length)return null;
     return [...v];
   };
+  if(obj.type==="matrix"){
+    if(!["table","steps"].includes(obj.layout)||!Array.isArray(obj.columns)||obj.columns.length<1||obj.columns.length>5||!Array.isArray(obj.rows)||obj.rows.length<1||obj.rows.length>50)return null;
+    if(obj.layout==="steps"&&obj.columns.length!==1)return null;
+    const columns=[];
+    for(const c of obj.columns){if(!c||!cleanText(c.label,150))return null;const options=list(c.options);if(!options)return null;columns.push({label:c.label,options})}
+    if(new Set(columns.map(c=>c.label)).size!==columns.length)return null;
+    const rows=[];
+    for(const r of obj.rows){
+      if(!r||!cleanText(r.prompt)||!Array.isArray(r.answers)||r.answers.length!==columns.length||r.answers.some((a,i)=>!columns[i].options.includes(a)))return null;
+      rows.push({prompt:r.prompt,answers:[...r.answers],explanation:typeof r.explanation==="string"?r.explanation.slice(0,4000):""});
+    }
+    const reference=[];
+    if(obj.reference!==undefined){
+      if(!Array.isArray(obj.reference)||obj.reference.length>12)return null;
+      for(const r of obj.reference){if(!r||!cleanText(r.title,150)||!cleanText(r.body,20000))return null;reference.push({title:r.title,body:r.body})}
+    }
+    return {type:"matrix",title:obj.title,instructions:cleanText(obj.instructions)||"เลือกคำตอบที่เหมาะสมในแต่ละช่อง",layout:obj.layout,reference,columns,rows};
+  }
   const attacks=list(obj.attacks),mitigations=list(obj.mitigations);
   if(!attacks||!mitigations||!Array.isArray(obj.rows)||!obj.rows.length||obj.rows.length>100)return null;
   const rows=[];
@@ -315,7 +631,7 @@ function shuffle(list){
 let custom=readLocal(LS.sets).map(validatedSet).filter(Boolean).slice(0,100);
 let history=readLocal(LS.history).filter(h=>h&&typeof h.title==="string"&&Number.isFinite(h.t)&&Number.isInteger(h.correct)&&Number.isInteger(h.total)&&h.total>0&&h.correct>=0&&h.correct<=h.total).slice(0,100);
 let selected=0, submitted=false, cells=[], startedAt=Date.now();
-let attackOptions=[],mitigationOptions=[],networkAnswers=[];
+let attackOptions=[],mitigationOptions=[],networkAnswers=[],matrixAnswers=[];
 function refreshPicker(){
   $("setSelect").replaceChildren();
   [...BUILTIN,...custom].forEach((s,i)=>{const o=node("option",(i<BUILTIN.length?"ตัวอย่าง • ":"นำเข้า • ")+s.title);o.value=String(i);$("setSelect").append(o)});
@@ -334,12 +650,12 @@ function answerSelect(list,label,feedbackId){
   return select;
 }
 function updateProgress(){
-  const isNetwork=currentSet().type==="network";
-  const total=isNetwork?networkAnswers.length:cells.length*2;
-  const filled=isNetwork?networkAnswers.filter(c=>!!c.select.value).length:cells.reduce((sum,c)=>sum+Number(!!c.attack.value)+Number(!!c.mitigation.value),0);
+  const s=currentSet(),isNetwork=s.type==="network",isMatrix=s.type==="matrix";
+  const total=isMatrix?matrixAnswers.length:isNetwork?networkAnswers.length:cells.length*2;
+  const filled=isMatrix?matrixAnswers.filter(c=>!!c.select.value).length:isNetwork?networkAnswers.filter(c=>!!c.select.value).length:cells.reduce((sum,c)=>sum+Number(!!c.attack.value)+Number(!!c.mitigation.value),0);
   const percent=total?Math.round(filled/total*100):0;
   $("progressText").textContent="ตอบแล้ว "+filled+" / "+total+" ช่อง";
-  $("totalText").textContent=isNetwork?(total-1)+" Hosts + Origin":cells.length+" สถานการณ์";
+  $("totalText").textContent=isMatrix?s.rows.length+" รายการ":isNetwork?(total-1)+" Hosts + Origin":cells.length+" สถานการณ์";
   $("progressBar").setAttribute("aria-valuenow",String(percent));
   $("progressFill").style.width=percent+"%";
   $("submitBtn").disabled=submitted||filled!==total;
@@ -393,12 +709,42 @@ function renderNetwork(s){
   wallzone.append(fw);mid.append(node("div",undefined,"external-line"),node("span","Int C","int-c"),cloud,wallzone);board.append(mid);
   int("Int B");group("eng",true);
 }
+function renderMatrix(s,shuffleOptions){
+  const refs=$("matrixReferences");refs.replaceChildren();refs.hidden=!s.reference.length;
+  s.reference.forEach(r=>{const card=node("section",undefined,"matrix-ref");card.append(node("h3",r.title),node("p",r.body));refs.append(card)});
+  const body=$("matrixBody");body.replaceChildren();
+  const options=s.columns.map(c=>shuffleOptions?shuffle(c.options):[...c.options]);
+  function field(r,ri,ci,showLabel){
+    const col=s.columns[ci],wrap=node("div",undefined,"choice-wrap");
+    const feedback=node("div","","feedback");feedback.id="matrixFeedback"+ri+"_"+ci;
+    const select=answerSelect(options[ci],"รายการ "+(ri+1)+" "+col.label,feedback.id);select.id="matrixAnswer"+ri+"_"+ci;
+    if(showLabel){const label=node("label",col.label);label.htmlFor=select.id;wrap.append(label)}
+    wrap.append(select,feedback);
+    matrixAnswers.push({select,feedback,expected:r.answers[ci],row:ri});
+    return wrap;
+  }
+  if(s.layout==="steps"){
+    const section=node("div",undefined,"matrix-steps");
+    s.rows.forEach((r,ri)=>{const item=node("div",undefined,"matrix-step");item.append(node("div",r.prompt,"matrix-prompt"),field(r,ri,0,true));section.append(item)});
+    body.append(section);
+  }else{
+    const scroller=node("div",undefined,"table-scroll");scroller.tabIndex=0;scroller.setAttribute("aria-label","ตารางกำหนดคำตอบ");
+    const hint=node("p","เลื่อนตารางซ้าย–ขวาเพื่ออ่านและเลือกคำตอบครบทุกคอลัมน์","mobile-hint muted");body.append(hint);
+    const table=node("table",undefined,"pbq-table matrix-table");const head=node("thead"),tr=node("tr");
+    const corner=node("th","รายการ");corner.scope="col";tr.append(corner);
+    s.columns.forEach(c=>{const th=node("th",c.label);th.scope="col";tr.append(th)});head.append(tr);table.append(head);
+    const tbody=node("tbody");s.rows.forEach((r,ri)=>{
+      const row=node("tr");row.append(node("td",r.prompt));
+      s.columns.forEach((c,ci)=>{const td=node("td");td.append(field(r,ri,ci,false));row.append(td)});tbody.append(row)
+    });table.append(tbody);scroller.append(table);body.append(scroller);
+  }
+}
 function render(shuffleOptions=false){
-  const s=currentSet();submitted=false;cells=[];networkAnswers=[];startedAt=Date.now();closeLog();
-  const isNetwork=s.type==="network";
-  $("tableLab").hidden=isNetwork;$("tableHint").hidden=isNetwork;$("networkLab").hidden=!isNetwork;
+  const s=currentSet();submitted=false;cells=[];networkAnswers=[];matrixAnswers=[];startedAt=Date.now();closeLog();
+  const isNetwork=s.type==="network",isMatrix=s.type==="matrix";
+  $("tableLab").hidden=isNetwork||isMatrix;$("tableHint").hidden=isNetwork||isMatrix;$("networkLab").hidden=!isNetwork;$("matrixLab").hidden=!isMatrix;
   $("shuffleBtn").hidden=isNetwork;
-  if(!isNetwork){
+  if(!isNetwork&&!isMatrix){
     attackOptions=shuffleOptions?shuffle(s.attacks):[...s.attacks];
     mitigationOptions=shuffleOptions?shuffle(s.mitigations):[...s.mitigations];
   }
@@ -406,9 +752,11 @@ function render(shuffleOptions=false){
   $("instructions").textContent=s.instructions;
   $("sampleNotice").textContent=selected===0?"ชุดสาธิต: อ้างอิงข้อความจากภาพที่ได้รับ แต่ตัวเลือกและเฉลยบางส่วนจัดทำเพื่อฝึกฝน เนื่องจากไม่ได้รับรายการตัวเลือกและเฉลยต้นฉบับครบถ้วน":"";
   if(isNetwork&&selected<BUILTIN.length)$("sampleNotice").textContent="ชุดฝึกจากภาพโจทย์ที่ได้รับ — Log ถอดจากภาพเป็นข้อความ";
-  $("sampleNotice").hidden=selected>=BUILTIN.length||(!isNetwork&&selected!==0);
+  if(isMatrix&&selected<BUILTIN.length)$("sampleNotice").textContent="โจทย์ฝึกแต่งขึ้นใหม่สำหรับเตรียมสอบ Security+ ไม่ใช่ข้อสอบจริง";
+  $("sampleNotice").hidden=selected>=BUILTIN.length||(!isNetwork&&!isMatrix&&selected!==0);
   $("scoreBox").hidden=true;$("reviewItems").replaceChildren();$("questionRows").replaceChildren();
   if(isNetwork){renderNetwork(s);updateProgress();return}
+  if(isMatrix){renderMatrix(s,shuffleOptions);updateProgress();return}
   s.rows.forEach((r,i)=>{
     const row=node("tr");
     const desc=node("td",r.description,"description");
@@ -444,8 +792,24 @@ function gradeNetwork(){
   if(selected<BUILTIN.length)$("reviewItems").append(node("p","หมายเหตุ: Clean ในโจทย์หมายถึงกักกันไฟล์สำเร็จตามเฉลย ไม่ใช่การรับรองว่าเครื่องปลอดภัยทั้งหมดในสถานการณ์จริง","muted"));
   finishGrade(correct,networkAnswers.length,"ตรวจเครื่องต้นทางและสถานะของ Host ทั้ง "+(networkAnswers.length-1)+" เครื่อง");
 }
+function gradeMatrix(){
+  if(submitted||matrixAnswers.some(c=>!c.select.value))return;
+  submitted=true;let correct=0;const s=currentSet();
+  const marks=s.rows.map(()=>true);
+  $("reviewItems").replaceChildren();
+  matrixAnswers.forEach(c=>{const ok=showFeedback(c.select,c.feedback,c.expected);correct+=Number(ok);if(!ok)marks[c.row]=false});
+  s.rows.forEach((row,i)=>{
+    const item=node("div",undefined,"review-item");
+    item.append(node("strong",row.prompt));
+    item.append(node("p","คำตอบ: "+row.answers.map((a,j)=>s.columns.length>1?s.columns[j].label+": "+a:a).join(" / ")));
+    if(row.explanation)item.append(node("p","คำอธิบาย: "+row.explanation));
+    $("reviewItems").append(item);
+  });
+  finishGrade(correct,matrixAnswers.length,"ตอบถูกครบ "+marks.filter(Boolean).length+" / "+s.rows.length+" รายการ");
+}
 function grade(){
   if(currentSet().type==="network"){gradeNetwork();return}
+  if(currentSet().type==="matrix"){gradeMatrix();return}
   if(submitted||cells.some(c=>!c.attack.value||!c.mitigation.value))return;
   submitted=true;let correct=0,fullRows=0;
   const total=cells.length*2;
