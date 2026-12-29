@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Security+ SY0-701 | PBQ Practice</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--surface:#25344a;--good:#86efac;--bad:#fca5a5}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:24px 18px 36px;line-height:1.55}
+.wrap{max-width:1280px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+h1{font-size:clamp(23px,3.3vw,32px);line-height:1.25;margin:0;color:var(--accent)}
+h2{font-size:20px;margin:0 0 12px} h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px} .muted{color:var(--muted);font-size:14px}
+a{color:var(--accent);text-underline-offset:3px}
+.card{background:var(--card);border:1px solid #334155;border-radius:12px;padding:22px;margin-bottom:16px;min-width:0}
+.top-actions{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.set-picker{flex:1;min-width:240px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+button,select,input{font:inherit}
+button{border:0;border-radius:8px;padding:10px 17px;font-size:15px;font-weight:600;cursor:pointer;background:#0ea5e9;color:#fff;min-height:44px}
+button:hover:not(:disabled){background:#0284c7}
+button.secondary{background:#475569}button.secondary:hover:not(:disabled){background:#64748b}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
+select{display:block;width:100%;min-height:45px;background:#0f172a;color:var(--text);border:1px solid #64748b;border-radius:8px;padding:10px 12px;font-size:15px}
+select:disabled{opacity:1}
+select.correct{border-color:#4ade80;background:#123124}
+select.incorrect{border-color:#f87171;background:#3f2228}
+.select-answer{min-width:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;max-width:100%}
+.pbq-table{min-width:870px}
+.pbq-table th,.pbq-table td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;padding:14px 15px;vertical-align:middle;overflow-wrap:anywhere}
+.pbq-table th{background:#26364b;color:#f1f5f9;font-size:14px;font-weight:700;vertical-align:middle}
+.pbq-table tr:last-child td{border-bottom:0}
+.pbq-table th:last-child,.pbq-table td:last-child{border-right:0}
+.pbq-table tbody tr:nth-child(even){background:#1b283a}
+.pbq-table td{font-size:15px}
+.description{white-space:pre-wrap;min-height:94px}
+.target{font-weight:600;color:#d1e5f7}
+.feedback{font-size:13px;font-weight:600;margin-top:7px;white-space:normal;overflow-wrap:anywhere}
+.feedback:empty{display:none}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.progress-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin-top:14px}
+.progress-track{height:7px;border-radius:20px;background:#334155;overflow:hidden;margin:8px 0 5px}
+.progress-fill{height:100%;background:var(--accent);width:0;transition:width .15s ease}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
+.notice{font-size:13px;color:#b6c4d7;margin:0 0 15px;max-width:900px}
+.score-card{border:1px solid #3b536f;background:#142237;border-radius:10px;padding:16px;margin-top:18px}
+.score-card[hidden],.review[hidden]{display:none}
+.score-line{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.score-value{font-weight:750;font-size:32px;color:var(--accent);line-height:1.2}
+.review{margin-top:14px}
+.review-item{border-top:1px solid #3b4a61;padding:12px 0}
+.review-item p{margin:4px 0;color:#d2e0ee;font-size:14px;white-space:pre-wrap}
+.review-item strong{font-size:14px}
+.import-panel{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.import-panel input{max-width:100%;font-size:14px;color:var(--muted)}
+.import-panel input::file-selector-button{border:0;border-radius:6px;color:#fff;background:#475569;padding:8px 12px;margin-right:8px;cursor:pointer}
+.status{font-size:13px;margin:10px 0 0;color:var(--muted);overflow-wrap:anywhere}
+.status.error{color:var(--bad)}.status.success{color:var(--good)}
+.history-table{min-width:450px}
+.history-table th,.history-table td{padding:9px 12px;border-bottom:1px solid #334155;font-size:14px;text-align:left}
+.history-table th{font-weight:650;color:var(--muted)}
+.history-table tr:last-child td{border-bottom:0}
+.history-table td:first-child{white-space:nowrap}
+.mobile-hint{display:none}
+@media(max-width:940px){.mobile-hint{display:block}}
+@media(max-width:600px){
+ body{padding:16px 10px 28px}header{align-items:flex-start;flex-direction:column;gap:8px}
+ .card{padding:15px 12px;border-radius:10px}.set-picker{min-width:100%}h2{font-size:18px}
+ .pbq-table{min-width:810px}.pbq-table th,.pbq-table td{padding:12px}
+ .actions button{flex:1;min-width:110px}.top-actions{gap:8px}.top-actions>button{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Security+ SY0-701 — PBQ Practice</h1>
+      <div class="muted">Performance-Based Questions</div>
+    </div>
+    <a href="./index.html">← กลับหน้าข้อสอบเดิม</a>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="setHeading">
+      <h2 id="setHeading">เลือกชุดข้อสอบ</h2>
+      <div class="top-actions">
+        <div class="set-picker">
+          <label for="setSelect">ชุด PBQ</label>
+          <select id="setSelect"></select>
+        </div>
+        <button type="button" class="secondary" id="shuffleBtn">สลับลำดับตัวเลือก</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="questionTitle">
+      <h2 id="questionTitle"></h2>
+      <p id="instructions"></p>
+      <p id="sampleNotice" class="notice"></p>
+      <p class="mobile-hint muted">เลื่อนตารางซ้าย–ขวาเพื่ออ่านและเลือกคำตอบครบทุกคอลัมน์</p>
+      <div class="table-scroll" tabindex="0" aria-label="ตารางข้อสอบ PBQ">
+        <table class="pbq-table">
+          <colgroup><col style="width:30%"><col style="width:15%"><col style="width:25%"><col style="width:30%"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">คำอธิบายการโจมตี</th>
+              <th scope="col">เป้าหมาย</th>
+              <th scope="col">ระบุประเภทการโจมตี</th>
+              <th scope="col">การดำเนินการเพื่อป้องกันหรือแก้ไขที่เหมาะสมที่สุด</th>
+            </tr>
+          </thead>
+          <tbody id="questionRows"></tbody>
+        </table>
+      </div>
+      <div class="progress-row">
+        <span id="progressText" role="status" aria-live="polite"></span>
+        <span id="totalText"></span>
+      </div>
+      <div class="progress-track" role="progressbar" id="progressBar" aria-label="จำนวนช่องที่ตอบแล้ว" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="actions">
+        <button id="resetBtn" type="button" class="secondary">เริ่มใหม่</button>
+        <button id="submitBtn" type="button" disabled>ตรวจคำตอบ</button>
+      </div>
+      <div id="scoreBox" class="score-card" hidden aria-live="polite">
+        <div class="score-line"><div><div class="muted">ผลการทำข้อสอบ</div><div class="score-value" id="scoreValue"></div></div><div id="scorePercent"></div></div>
+        <div class="muted" id="scoreDetail"></div>
+        <section id="review" class="review"><h3>คำอธิบาย</h3><div id="reviewItems"></div></section>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="importHeading">
+      <h2 id="importHeading">นำเข้าชุดข้อสอบ PBQ (JSON)</h2>
+      <p class="muted">รองรับหลายชุด หลายแถว และตัวเลือกแยกตามคอลัมน์ โดยใช้รูปแบบ JSON สำหรับ PBQ โดยเฉพาะ</p>
+      <div class="import-panel">
+        <input id="importFile" type="file" accept=".json,application/json" aria-label="เลือกไฟล์ PBQ JSON">
+        <button class="secondary" id="sampleBtn" type="button">ดาวน์โหลด JSON ตัวอย่าง</button>
+        <button class="secondary" id="exportBtn" type="button">สำรองชุดที่นำเข้า</button>
+        <button class="secondary" id="clearImportedBtn" type="button">ลบชุดที่นำเข้า</button>
+      </div>
+      <p id="importStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="historyHeading">
+      <h2 id="historyHeading">ประวัติการทำ PBQ</h2>
+      <p class="muted">บันทึกบนเบราว์เซอร์นี้ แยกจากประวัติของหน้า index.html</p>
+      <div id="history"></div>
+      <div class="actions"><button class="secondary" id="clearHistoryBtn" type="button">ล้างประวัติ</button></div>
+    </section>
+  </main>
+</div>
+<script>
+"use strict";
+const BUILTIN = [{
+  title:"PBQ 01 — Attack Identification & Mitigation",
+  instructions:"เลือกประเภทการโจมตีและวิธีการป้องกันหรือแก้ไขที่เหมาะสมที่สุดจากเมนูแบบเลื่อนลงในแต่ละสถานการณ์",
+  attacks:["DDoS (SYN Flood)","Remote Shell","Worm","Hardware Keylogger","Backdoor","Logic Bomb","Botnet","Spyware","Ransomware"],
+  mitigations:["เปิดใช้งานการป้องกัน DDoS","ปิดบริการที่เข้าถึงได้จากระยะไกล","เปลี่ยนรหัสผ่านเริ่มต้น","ใช้ 2FA แบบ Push Notification","ตรวจสอบ Source Code","อัปเดตอัลกอริทึมการเข้ารหัส"],
+  rows:[
+    {description:"ผู้โจมตีส่งแพ็กเก็ต SYN หลายรายการจากหลายแหล่งที่มา",target:"เว็บเซิร์ฟเวอร์",attack:"DDoS (SYN Flood)",mitigation:"เปิดใช้งานการป้องกัน DDoS",explanation:"การส่ง SYN จำนวนมากจากหลายแหล่งเป็นลักษณะของ DDoS แบบ SYN Flood ที่ทำให้ทรัพยากรการรองรับการเชื่อมต่อหมดลง การใช้มาตรการ DDoS Protection ช่วยลดผลกระทบของทราฟฟิกดังกล่าว"},
+    {description:"การโจมตีได้สร้างการเชื่อมต่อ ซึ่งทำให้สามารถใช้งานคำสั่งจากระยะไกลได้",target:"ผู้ใช้",attack:"Remote Shell",mitigation:"ปิดบริการที่เข้าถึงได้จากระยะไกล",explanation:"Remote Shell เป็นช่องทางเรียกใช้คำสั่งจากระยะไกล การปิดบริการ Remote Access ที่ไม่จำเป็นและจำกัดช่องทางเข้าถึงช่วยลดความเสี่ยง หากถูกบุกรุกแล้วต้องสืบสวนและกำจัดสาเหตุเพิ่มเติม"},
+    {description:"การโจมตีดังกล่าวได้ทำการแพร่กระจายด้วยตัวเองและบุกรุกฐานข้อมูล SQL โดยใช้ข้อมูลเข้าสู่ระบบที่เป็นที่ทราบโดยทั่วไปในขณะที่เคลื่อนที่ผ่านเครือข่าย",target:"เซิร์ฟเวอร์ฐานข้อมูล",attack:"Worm",mitigation:"เปลี่ยนรหัสผ่านเริ่มต้น",explanation:"Worm สามารถแพร่กระจายไปยังระบบอื่นโดยอัตโนมัติ การเปลี่ยนรหัสผ่านเริ่มต้นที่เป็นที่ทราบทั่วไปช่วยปิดช่องทางเข้าสู่ระบบที่กล่าวถึง ควรแยกระบบที่ได้รับผลกระทบและแก้ช่องโหว่อื่นร่วมด้วย"},
+    {description:"ผู้โจมตีใช้ฮาร์ดแวร์เพื่อติดตามกิจกรรมการป้อนข้อมูลของผู้ใช้จากระยะไกลเพื่อเก็บข้อมูลเข้าสู่ระบบ",target:"ผู้บริหาร",attack:"Hardware Keylogger",mitigation:"ใช้ 2FA แบบ Push Notification",explanation:"Hardware Keylogger บันทึกการกดแป้นพิมพ์ด้วยอุปกรณ์ฮาร์ดแวร์ การเพิ่มปัจจัยยืนยันตัวตนที่ไม่ต้องพิมพ์รหัสผ่านเพียงอย่างเดียวช่วยลดโอกาสใช้รหัสผ่านที่ขโมยมา แต่ยังต้องตรวจและนำอุปกรณ์ที่เป็นอันตรายออก"},
+    {description:"ผู้โจมตีฝังการเข้าถึงที่ซ่อนไว้ในแอปพลิเคชันที่ได้รับการพัฒนาภายในและบายพาสเข้าสู่ระบบบัญชี",target:"แอปพลิเคชัน",attack:"Backdoor",mitigation:"ตรวจสอบ Source Code",explanation:"Backdoor เป็นกลไกที่ซ่อนอยู่เพื่อข้ามกระบวนการยืนยันตัวตนหรือการควบคุมปกติ การตรวจสอบ Source Code ช่วยค้นหาตรรกะที่ไม่ได้รับอนุญาตและนำออกจากแอปพลิเคชัน"}
+  ]
+}];
+
+const LS={sets:"secplus_pbq_custom_v1",history:"secplus_pbq_history_v1"};
+const $=id=>document.getElementById(id);
+function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function readLocal(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[]}catch{return []}}
+function saveLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function message(text,kind=""){$("importStatus").textContent=text;$("importStatus").className="status"+(kind?" "+kind:"")}
+function cleanText(v,n=4000){return typeof v==="string"&&v.trim()&&v.length<=n?v:null}
+function validatedSet(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj)||!cleanText(obj.title,200))return null;
+  const list=(v)=>{
+    if(!Array.isArray(v)||v.length<1||v.length>100||v.some(x=>!cleanText(x,300))||new Set(v).size!==v.length)return null;
+    return [...v];
+  };
+  const attacks=list(obj.attacks),mitigations=list(obj.mitigations);
+  if(!attacks||!mitigations||!Array.isArray(obj.rows)||!obj.rows.length||obj.rows.length>100)return null;
+  const rows=[];
+  for(const r of obj.rows){
+    if(!r||!cleanText(r.description)||!cleanText(r.target,300)||!attacks.includes(r.attack)||!mitigations.includes(r.mitigation))return null;
+    rows.push({description:r.description,target:r.target,attack:r.attack,mitigation:r.mitigation,explanation:typeof r.explanation==="string"?r.explanation.slice(0,4000):""});
+  }
+  return {title:obj.title,instructions:cleanText(obj.instructions)||"เลือกประเภทการโจมตีและวิธีการป้องกันหรือแก้ไขที่เหมาะสมที่สุด",attacks,mitigations,rows};
+}
+function sameContent(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function currentSet(){return [...BUILTIN,...custom][selected]||BUILTIN[0]}
+function shuffle(list){
+  const a=[...list];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+let custom=readLocal(LS.sets).map(validatedSet).filter(Boolean).slice(0,100);
+let history=readLocal(LS.history).filter(h=>h&&typeof h.title==="string"&&Number.isFinite(h.t)&&Number.isInteger(h.correct)&&Number.isInteger(h.total)&&h.total>0&&h.correct>=0&&h.correct<=h.total).slice(0,100);
+let selected=0, submitted=false, cells=[], startedAt=Date.now();
+let attackOptions=[],mitigationOptions=[];
+function refreshPicker(){
+  $("setSelect").replaceChildren();
+  [...BUILTIN,...custom].forEach((s,i)=>{const o=node("option",(i<BUILTIN.length?"ตัวอย่าง • ":"นำเข้า • ")+s.title);o.value=String(i);$("setSelect").append(o)});
+  $("setSelect").value=String(selected);
+  $("exportBtn").disabled=custom.length===0;
+  $("clearImportedBtn").disabled=custom.length===0;
+}
+function answerSelect(list,label,feedbackId){
+  const select=node("select",undefined,"select-answer");
+  select.setAttribute("aria-label",label);
+  select.setAttribute("aria-describedby",feedbackId);
+  const placeholder=node("option","— เลือกคำตอบ —");placeholder.value="";placeholder.disabled=true;placeholder.selected=true;
+  select.append(placeholder);
+  list.forEach(text=>{const opt=node("option",text);opt.value=text;select.append(opt)});
+  select.addEventListener("change",updateProgress);
+  return select;
+}
+function updateProgress(){
+  const total=cells.length*2;
+  const filled=cells.reduce((sum,c)=>sum+Number(!!c.attack.value)+Number(!!c.mitigation.value),0);
+  const percent=total?Math.round(filled/total*100):0;
+  $("progressText").textContent="ตอบแล้ว "+filled+" / "+total+" ช่อง";
+  $("totalText").textContent=cells.length+" สถานการณ์";
+  $("progressBar").setAttribute("aria-valuenow",String(percent));
+  $("progressFill").style.width=percent+"%";
+  $("submitBtn").disabled=submitted||filled!==total;
+}
+function render(shuffleOptions=false){
+  const s=currentSet();submitted=false;cells=[];startedAt=Date.now();
+  attackOptions=shuffleOptions?shuffle(s.attacks):[...s.attacks];
+  mitigationOptions=shuffleOptions?shuffle(s.mitigations):[...s.mitigations];
+  $("questionTitle").textContent=s.title;
+  $("instructions").textContent=s.instructions;
+  $("sampleNotice").textContent=selected===0?"ชุดสาธิต: อ้างอิงข้อความจากภาพที่ได้รับ แต่ตัวเลือกและเฉลยบางส่วนจัดทำเพื่อฝึกฝน เนื่องจากไม่ได้รับรายการตัวเลือกและเฉลยต้นฉบับครบถ้วน":"";
+  $("sampleNotice").hidden=selected!==0;
+  $("scoreBox").hidden=true;$("reviewItems").replaceChildren();$("questionRows").replaceChildren();
+  s.rows.forEach((r,i)=>{
+    const row=node("tr");
+    const desc=node("td",r.description,"description");
+    const target=node("td",r.target,"target");
+    const aCell=node("td"),mCell=node("td");
+    const af=node("div","","feedback"),mf=node("div","","feedback");
+    af.id="attackFeedback"+i;mf.id="mitigationFeedback"+i;
+    const attack=answerSelect(attackOptions,"แถว "+(i+1)+" ประเภทการโจมตี",af.id);
+    const mitigation=answerSelect(mitigationOptions,"แถว "+(i+1)+" วิธีป้องกันหรือแก้ไข",mf.id);
+    aCell.append(attack,af);mCell.append(mitigation,mf);
+    row.append(desc,target,aCell,mCell);$("questionRows").append(row);
+    cells.push({attack,mitigation,af,mf,data:r});
+  });
+  updateProgress();
+}
+function showFeedback(select,feedback,expected){
+  const ok=select.value===expected;
+  select.disabled=true;select.classList.add(ok?"correct":"incorrect");
+  feedback.className="feedback "+(ok?"good":"bad");
+  feedback.textContent=ok?"✓ ถูกต้อง":"✗ เฉลย: "+expected;
+  return ok;
+}
+function grade(){
+  if(submitted||cells.some(c=>!c.attack.value||!c.mitigation.value))return;
+  submitted=true;let correct=0,fullRows=0;
+  const total=cells.length*2;
+  $("reviewItems").replaceChildren();
+  cells.forEach((c,i)=>{
+    const a=showFeedback(c.attack,c.af,c.data.attack);
+    const m=showFeedback(c.mitigation,c.mf,c.data.mitigation);
+    correct+=Number(a)+Number(m);fullRows+=Number(a&&m);
+    const item=node("div",undefined,"review-item");
+    item.append(node("strong","สถานการณ์ "+(i+1)+" — "+c.data.target));
+    item.append(node("p","คำตอบ: "+c.data.attack+" / "+c.data.mitigation));
+    if(c.data.explanation)item.append(node("p",c.data.explanation));
+    $("reviewItems").append(item);
+  });
+  const percent=Math.round(correct/total*100);
+  $("scoreValue").textContent=correct+" / "+total;
+  $("scorePercent").textContent=percent+"%";
+  $("scoreDetail").textContent="ตอบถูกทั้งสองช่อง "+fullRows+" / "+cells.length+" สถานการณ์";
+  $("scoreBox").hidden=false;
+  history.unshift({t:Date.now(),title:currentSet().title,correct,total,seconds:Math.max(0,Math.round((Date.now()-startedAt)/1000))});
+  history=history.slice(0,100);
+  if(!saveLocal(LS.history,history)){$("scoreDetail").textContent+=" · ไม่สามารถบันทึกประวัติลงในเบราว์เซอร์ได้";}
+  renderHistory();updateProgress();
+}
+function renderHistory(){
+  const box=$("history");box.replaceChildren();
+  if(!history.length){box.append(node("p","ยังไม่มีประวัติการทำ PBQ","muted"));$("clearHistoryBtn").disabled=true;return}
+  $("clearHistoryBtn").disabled=false;
+  const outer=node("div",undefined,"table-scroll");
+  const table=node("table",undefined,"history-table"),head=node("thead"),body=node("tbody"),header=node("tr");
+  ["วันเวลา","ชุดข้อสอบ","คะแนน"].forEach(t=>{const th=node("th",t);th.scope="col";header.append(th)});
+  head.append(header);table.append(head,body);
+  history.slice(0,20).forEach(h=>{
+    const row=node("tr");row.append(node("td",new Date(h.t).toLocaleString("th-TH")),node("td",h.title),node("td",h.correct+"/"+h.total+" ("+Math.round(h.correct/h.total*100)+"%)"));body.append(row)
+  });
+  outer.append(table);box.append(outer);
+}
+function downloadJSON(data,name){
+  const blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=node("a");
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("setSelect").addEventListener("change",()=>{selected=Number($("setSelect").value);render()});
+$("shuffleBtn").addEventListener("click",()=>render(true));
+$("resetBtn").addEventListener("click",()=>render());
+$("submitBtn").addEventListener("click",grade);
+$("sampleBtn").addEventListener("click",()=>downloadJSON(BUILTIN,"SecurityPlus_PBQ_Sample.json"));
+$("exportBtn").addEventListener("click",()=>{if(custom.length)downloadJSON(custom,"SecurityPlus_PBQ_Backup.json")});
+$("importFile").addEventListener("change",async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try{
+    if(file.size>2*1024*1024)throw Error("ไฟล์ใหญ่เกิน 2 MB");
+    const json=JSON.parse((await file.text()).replace(/^\uFEFF/,""));
+    const incoming=Array.isArray(json)?json:[json];
+    if(!incoming.length||incoming.length>100)throw Error("รองรับ 1–100 ชุดต่อไฟล์");
+    const sets=incoming.map(validatedSet);
+    if(sets.some(s=>!s))throw Error("รูปแบบ PBQ JSON ไม่ถูกต้อง กรุณาดูไฟล์ตัวอย่าง (ไฟล์ Multiple Choice เดิมต้องนำเข้าที่ index.html)");
+    const next=[...custom];let added=0,skipped=0,first=-1;
+    for(const s of sets){
+      if([...BUILTIN,...next].some(x=>sameContent(x,s))){skipped++;continue}
+      if(next.length>=100)throw Error("เก็บชุดที่นำเข้าได้สูงสุด 100 ชุด");
+      if(first===-1)first=BUILTIN.length+next.length;
+      next.push(s);added++;
+    }
+    custom=next;
+    const saved=saveLocal(LS.sets,custom);
+    if(first>=0)selected=first;
+    refreshPicker();render();
+    message("นำเข้าสำเร็จ "+added+" ชุด"+(skipped?" · ข้ามชุดซ้ำ "+skipped+" ชุด":"")+(saved?"":" · เก็บได้เฉพาะครั้งนี้ (พื้นที่จัดเก็บไม่พร้อม)"),saved?"success":"error");
+  }catch(e){message("นำเข้าไม่สำเร็จ: "+e.message,"error")}
+  finally{event.target.value=""}
+});
+$("clearImportedBtn").addEventListener("click",()=>{
+  if(!custom.length||!confirm("ลบชุด PBQ ที่นำเข้าทั้งหมดบนเบราว์เซอร์นี้?"))return;
+  custom=[];selected=0;
+  const ok=saveLocal(LS.sets,custom);refreshPicker();render();message(ok?"ลบชุดที่นำเข้าแล้ว":"ลบชั่วคราว แต่ไม่สามารถอัปเดตพื้นที่จัดเก็บได้",ok?"success":"error")
+});
+$("clearHistoryBtn").addEventListener("click",()=>{
+  if(!history.length||!confirm("ล้างประวัติการทำ PBQ บนเบราว์เซอร์นี้?"))return;
+  if(!saveLocal(LS.history,[])){alert("ไม่สามารถล้างประวัติที่จัดเก็บไว้ได้");return}
+  history=[];renderHistory()
+});
+refreshPicker();render();renderHistory();message("ชุดที่นำเข้า: "+custom.length+" ชุด");
+</script>
+</body>
+</html>
