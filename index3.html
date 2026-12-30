@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Security+ | Acronym Practice</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0f172a;--card:#1e293b;--line:#41516a;--text:#e2e8f0;--muted:#a1b0c4;--accent:#38bdf8;--good:#86efac;--bad:#fca5a5;--surface:#142237}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;margin:0;padding:24px 18px 36px;background:var(--bg);color:var(--text)}
+.wrap{max-width:1120px;margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
+h1{margin:0;color:var(--accent);font-size:clamp(23px,4vw,32px);line-height:1.2}
+h2{font-size:19px;margin:0 0 12px} h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px}.muted{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:12px;flex-wrap:wrap}a{color:var(--accent);text-underline-offset:3px}
+.card{padding:20px;background:var(--card);border:1px solid #334155;border-radius:12px;margin-bottom:16px;min-width:0}
+.controls{display:grid;grid-template-columns:minmax(200px,1fr) minmax(120px,180px) auto;align-items:end;gap:12px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 5px}
+button,select,input{font:inherit}
+button,select,input[type=search]{border:1px solid #64748b;border-radius:8px;min-height:44px;color:var(--text);background:#101b2d;padding:10px 12px}
+select,input[type=search]{width:100%;min-width:0}
+button{cursor:pointer;font-weight:650;background:#337eaa;border-color:#337eaa;color:white}
+button:hover:not(:disabled){background:#24658c}button.secondary{background:#40526b;border-color:#526782}
+button.secondary:hover:not(:disabled){background:#506782}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.game-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.game-head h2{margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}
+.stat{padding:4px 10px;border-radius:7px;border:1px solid #3e526e;background:#172539}
+.stat strong{color:var(--text);font-variant-numeric:tabular-nums}
+.progress{height:7px;background:#31425b;border-radius:12px;overflow:hidden;margin:12px 0}
+#progressFill{height:100%;background:var(--accent);width:0;transition:width .2s ease}
+.feedback-bar{position:sticky;top:0;z-index:1;background:#142237;border:1px solid #405674;border-radius:9px;padding:12px;margin:10px 0 14px;min-height:48px;overflow-wrap:anywhere}
+.feedback-bar.good{color:var(--good);border-color:#38694e}.feedback-bar.bad{color:var(--bad);border-color:#82505c}
+.match-grid{display:grid;grid-template-columns:minmax(100px,0.85fr) minmax(0,2.15fr);gap:12px}
+.match-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.col-heading{font-size:13px;color:#b3cce1;font-weight:650;margin:0 0 2px}
+.match-btn{background:#142237;border:1px solid #4c6483;min-height:58px;border-radius:8px;width:100%;padding:10px;text-align:left;color:var(--text);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere;min-width:0}
+.match-btn:hover:not(:disabled){background:#233b54;border-color:#7bb9df}
+.match-btn.abbr{font-size:clamp(15px,3vw,19px);letter-spacing:.02em;justify-content:flex-start}
+.match-btn.full{font-size:14px;font-weight:550}
+.match-btn.selected{background:#173b56;border-color:#38bdf8;outline:2px solid #38bdf8;outline-offset:1px}
+.match-btn.matched{background:#17372d;border-color:#408657;color:var(--good);opacity:.8}
+.match-btn.error{background:#42272f;border-color:#f87171;color:var(--bad)}
+.match-btn .mark{font-size:13px;font-weight:700;white-space:nowrap}
+.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{background:#152b2b;border:1px solid #427f69;padding:16px;border-radius:10px;margin-top:16px}
+.result h3{color:var(--good)}
+.score{font-size:30px;font-weight:750;line-height:1.25;color:var(--good);margin-bottom:4px;font-variant-numeric:tabular-nums}
+details.card summary{cursor:pointer;font-weight:700;font-size:17px}
+details.card[open] summary{margin-bottom:14px}
+.dictionary-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,35%);gap:8px;margin-bottom:12px}
+.list-item{border-top:1px solid #3b4a61;padding:12px 2px;overflow-wrap:anywhere}
+.list-item strong{color:#b7e5ff;font-size:15px}.list-item .meaning{color:#d2ddeb;font-size:14px;margin:4px 0 0}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #3b4a61;overflow-wrap:anywhere}
+.history-item strong{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:620px){body{padding:16px 10px 28px}.card{padding:14px 12px}.controls{grid-template-columns:minmax(0,1fr) minmax(100px,35%);gap:9px}.controls>button{grid-column:1/-1}.match-grid{grid-template-columns:minmax(86px,0.8fr) minmax(0,2.2fr);gap:8px}.match-col{gap:7px}.match-btn{padding:9px 8px;min-height:61px;gap:4px}.match-btn.full{font-size:13px}.match-btn .mark{font-size:11px}.match-btn.abbr{font-size:15px}.feedback-bar{font-size:13px}.dictionary-controls{grid-template-columns:1fr}.actions button{flex:1}.history-item{font-size:13px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div><h1>Security+ SY0-701 — Acronym Practice</h1><div class="muted">จับคู่คำย่อกับชื่อเต็ม</div></div>
+<nav><a href="./index.html">ข้อสอบหลัก</a><a href="./index2.html">PBQ Practice</a></nav></header>
+<main>
+<section class="card" aria-labelledby="setupTitle">
+<h2 id="setupTitle">เลือกชุดทบทวน</h2>
+<div class="controls">
+<div><label for="category">หมวดคำย่อ</label><select id="category"></select></div>
+<div><label for="roundSize">คำย่อต่อรอบ</label><select id="roundSize"><option value="5">5 คำ</option><option value="10" selected>10 คำ</option><option value="15">15 คำ</option></select></div>
+<button id="newRound" type="button">เริ่มรอบใหม่</button>
+</div><p class="muted" id="bankInfo" style="margin:10px 0 0"></p>
+</section>
+
+<section class="card" aria-labelledby="gameTitle">
+<div class="game-head"><h2 id="gameTitle">จับคู่คำย่อ</h2><div class="stats"><span class="stat">จับคู่สำเร็จ <strong id="matchedCount">0/0</strong></span><span class="stat">ผิด <strong id="mistakes">0</strong> ครั้ง</span></div></div>
+<div class="progress" role="progressbar" id="progressBar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div>
+<p class="muted">เลือกคำย่อทางซ้าย แล้วเลือกชื่อเต็มทางขวา เมื่อจับคู่ถูกระบบจะแสดงความหมายภาษาไทยทันที</p>
+<div class="feedback-bar" id="feedback" role="status" aria-live="polite"></div>
+<div class="match-grid">
+<div class="match-col" id="leftCol"><h3 class="col-heading">คำย่อ</h3><div class="match-col" id="left"></div></div>
+<div class="match-col" id="rightCol"><h3 class="col-heading">ชื่อเต็ม (English)</h3><div class="match-col" id="right"></div></div>
+</div>
+<div id="result" class="result" hidden><h3>ทบทวนครบแล้ว ✓</h3><div class="score" id="score"></div><p id="scoreDetail"></p><div id="review"></div></div>
+<div class="actions"><button id="tryAgain" class="secondary" type="button">เล่นชุดนี้อีกครั้ง</button><button id="nextRound" type="button">รอบใหม่</button></div>
+</section>
+
+<details class="card" id="dictionary">
+<summary>คลังคำย่อและคำอธิบาย (<span id="totalTerms"></span> คำ)</summary>
+<div class="dictionary-controls"><div><label for="search">ค้นหาคำย่อ / ความหมาย</label><input id="search" type="search" placeholder="เช่น CIA, Certificate, Firewall"></div><div><label for="dictCategory">หมวด</label><select id="dictCategory"></select></div></div>
+<div class="muted" id="dictCount"></div><div id="dictList"></div>
+</details>
+
+<details class="card"><summary>ประวัติการทบทวน</summary><p class="muted">เก็บประวัติในเบราว์เซอร์นี้ แยกจากข้อสอบหลักและ PBQ</p><div id="history"></div><div class="actions"><button id="clearHistory" class="secondary" type="button">ล้างประวัติ</button></div></details>
+</main>
+</div>
+<script>
+"use strict";
+const BANK=[{"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "CIA", "full": "Confidentiality, Integrity, Availability", "meaning": "หลักความมั่นคงปลอดภัยของข้อมูล: ความลับ ความถูกต้อง และความพร้อมใช้งาน"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "AAA", "full": "Authentication, Authorization, Accounting", "meaning": "ยืนยันตัวตน ตรวจสอบสิทธิ์ และบันทึกกิจกรรมการใช้งาน"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "IAM", "full": "Identity and Access Management", "meaning": "การจัดการตัวตนและสิทธิ์เข้าถึงทรัพยากร"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "MFA", "full": "Multifactor Authentication", "meaning": "การยืนยันตัวตนด้วยปัจจัยต่างประเภทตั้งแต่สองปัจจัยขึ้นไป"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "SSO", "full": "Single Sign-On", "meaning": "เข้าสู่ระบบครั้งเดียวเพื่อเข้าถึงหลายบริการที่เชื่อมโยงกัน"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "RBAC", "full": "Role-Based Access Control", "meaning": "กำหนดสิทธิ์ตามบทบาทหน้าที่ของผู้ใช้"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "ABAC", "full": "Attribute-Based Access Control", "meaning": "กำหนดสิทธิ์ตามคุณลักษณะผู้ใช้ ทรัพยากร และเงื่อนไขอื่น"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "DAC", "full": "Discretionary Access Control", "meaning": "เจ้าของทรัพยากรมีอำนาจกำหนดสิทธิ์ให้ผู้อื่นตามนโยบายระบบ"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "MAC", "full": "Mandatory Access Control", "meaning": "ควบคุมสิทธิ์ตามนโยบายหรือระดับความลับจากส่วนกลาง ในที่นี้ไม่ใช่ MAC Address"}, {"category": "พื้นฐานและการควบคุมสิทธิ์", "abbr": "ACL", "full": "Access Control List", "meaning": "รายการกฎที่ระบุว่าใครหรือทราฟฟิกใดได้รับอนุญาตหรือถูกปฏิเสธ"}, {"category": "Cryptography & PKI", "abbr": "PKI", "full": "Public Key Infrastructure", "meaning": "โครงสร้างพื้นฐานสำหรับจัดการกุญแจสาธารณะ ใบรับรอง และความน่าเชื่อถือ"}, {"category": "Cryptography & PKI", "abbr": "CA", "full": "Certificate Authority", "meaning": "หน่วยงานที่ออกและลงนามใบรับรองดิจิทัล เรียก Certification Authority ได้เช่นกัน"}, {"category": "Cryptography & PKI", "abbr": "CSR", "full": "Certificate Signing Request", "meaning": "คำขอออกใบรับรองที่มีข้อมูลผู้ขอและ Public Key"}, {"category": "Cryptography & PKI", "abbr": "CRL", "full": "Certificate Revocation List", "meaning": "รายการใบรับรองที่ถูกเพิกถอน"}, {"category": "Cryptography & PKI", "abbr": "OCSP", "full": "Online Certificate Status Protocol", "meaning": "โปรโตคอลตรวจสอบสถานะการเพิกถอนใบรับรอง"}, {"category": "Cryptography & PKI", "abbr": "HSM", "full": "Hardware Security Module", "meaning": "ฮาร์ดแวร์ที่ช่วยเก็บและดำเนินงานด้านกุญแจเข้ารหัสอย่างปลอดภัย"}, {"category": "Cryptography & PKI", "abbr": "TPM", "full": "Trusted Platform Module", "meaning": "โมดูลรักษาความปลอดภัยบนอุปกรณ์สำหรับกุญแจและตรวจสอบความสมบูรณ์ของแพลตฟอร์ม"}, {"category": "Cryptography & PKI", "abbr": "AES", "full": "Advanced Encryption Standard", "meaning": "มาตรฐานอัลกอริทึมเข้ารหัสแบบสมมาตร"}, {"category": "Cryptography & PKI", "abbr": "RSA", "full": "Rivest–Shamir–Adleman", "meaning": "อัลกอริทึมกุญแจอสมมาตรที่ตั้งชื่อตามผู้พัฒนา"}, {"category": "Cryptography & PKI", "abbr": "ECC", "full": "Elliptic Curve Cryptography", "meaning": "วิทยาการเข้ารหัสที่ใช้คณิตศาสตร์ของเส้นโค้งวงรี"}, {"category": "Cryptography & PKI", "abbr": "SHA", "full": "Secure Hash Algorithm", "meaning": "กลุ่มอัลกอริทึมสร้างค่า Hash ไม่ใช่การเข้ารหัสแบบถอดกลับได้"}, {"category": "Network & Protocols", "abbr": "DNS", "full": "Domain Name System", "meaning": "ระบบแปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address"}, {"category": "Network & Protocols", "abbr": "DHCP", "full": "Dynamic Host Configuration Protocol", "meaning": "แจกข้อมูลกำหนดค่าเครือข่ายให้เครื่องลูกข่ายโดยอัตโนมัติ"}, {"category": "Network & Protocols", "abbr": "VPN", "full": "Virtual Private Network", "meaning": "สร้างช่องทางเชื่อมต่อเครือข่ายส่วนตัวผ่านเครือข่ายอื่น"}, {"category": "Network & Protocols", "abbr": "VLAN", "full": "Virtual Local Area Network", "meaning": "แบ่งเครือข่าย LAN แบบตรรกะออกเป็นส่วน ๆ"}, {"category": "Network & Protocols", "abbr": "NAT", "full": "Network Address Translation", "meaning": "แปลงที่อยู่ IP ระหว่างเครือข่าย"}, {"category": "Network & Protocols", "abbr": "DMZ", "full": "Demilitarized Zone", "meaning": "เครือข่ายแยกสำหรับบริการที่ต้องเปิดให้ภายนอกเข้าถึง"}, {"category": "Network & Protocols", "abbr": "TLS", "full": "Transport Layer Security", "meaning": "โปรโตคอลที่ปกป้องการสื่อสารด้วยการเข้ารหัสและตรวจสอบความถูกต้อง"}, {"category": "Network & Protocols", "abbr": "SSH", "full": "Secure Shell", "meaning": "โปรโตคอลสำหรับเข้าถึงและจัดการระบบระยะไกลอย่างปลอดภัย"}, {"category": "Network & Protocols", "abbr": "HTTPS", "full": "Hypertext Transfer Protocol Secure", "meaning": "การสื่อสาร HTTP ที่ได้รับการปกป้องด้วย TLS"}, {"category": "Network & Protocols", "abbr": "RADIUS", "full": "Remote Authentication Dial-In User Service", "meaning": "โปรโตคอลสำหรับบริการ AAA ในการเข้าถึงเครือข่าย"}, {"category": "Network & Protocols", "abbr": "TACACS+", "full": "Terminal Access Controller Access-Control System Plus", "meaning": "โปรโตคอล AAA ที่มักใช้บริหารการเข้าถึงอุปกรณ์เครือข่าย"}, {"category": "Network & Protocols", "abbr": "IPsec", "full": "Internet Protocol Security", "meaning": "ชุดโปรโตคอลเพื่อปกป้องการสื่อสาร IP เช่น ใน VPN"}, {"category": "Security Operations & Tools", "abbr": "SIEM", "full": "Security Information and Event Management", "meaning": "รวบรวมและวิเคราะห์เหตุการณ์ด้านความปลอดภัยจากหลายแหล่ง"}, {"category": "Security Operations & Tools", "abbr": "SOAR", "full": "Security Orchestration, Automation and Response", "meaning": "ประสานงานและทำงานตอบสนองเหตุการณ์อัตโนมัติ"}, {"category": "Security Operations & Tools", "abbr": "EDR", "full": "Endpoint Detection and Response", "meaning": "ตรวจจับและตอบสนองภัยคุกคามบนอุปกรณ์ปลายทาง"}, {"category": "Security Operations & Tools", "abbr": "XDR", "full": "Extended Detection and Response", "meaning": "เชื่อมโยงการตรวจจับและตอบสนองข้ามหลายแหล่งข้อมูล"}, {"category": "Security Operations & Tools", "abbr": "IDS", "full": "Intrusion Detection System", "meaning": "ตรวจจับและแจ้งเตือนกิจกรรมบุกรุก"}, {"category": "Security Operations & Tools", "abbr": "IPS", "full": "Intrusion Prevention System", "meaning": "ตรวจจับและสามารถป้องกันหรือบล็อกการบุกรุกตามนโยบาย"}, {"category": "Security Operations & Tools", "abbr": "DLP", "full": "Data Loss Prevention", "meaning": "ป้องกันข้อมูลสำคัญรั่วไหลหรือถูกส่งออกโดยไม่ได้รับอนุญาต"}, {"category": "Security Operations & Tools", "abbr": "WAF", "full": "Web Application Firewall", "meaning": "ปกป้องเว็บแอปพลิเคชันจากทราฟฟิก HTTP ที่เป็นอันตราย"}, {"category": "Security Operations & Tools", "abbr": "NGFW", "full": "Next-Generation Firewall", "meaning": "ไฟร์วอลล์ที่เพิ่มการตรวจสอบแอปพลิเคชันและความสามารถด้านความปลอดภัยขั้นสูง"}, {"category": "Security Operations & Tools", "abbr": "SOC", "full": "Security Operations Center", "meaning": "ศูนย์ปฏิบัติการเฝ้าระวัง ตรวจจับ และตอบสนองภัยคุกคาม"}, {"category": "Threats & Attacks", "abbr": "APT", "full": "Advanced Persistent Threat", "meaning": "ภัยคุกคามที่มีความสามารถสูงและมุ่งดำเนินการต่อเนื่องกับเป้าหมาย"}, {"category": "Threats & Attacks", "abbr": "RAT", "full": "Remote Access Trojan", "meaning": "มัลแวร์ที่เปิดให้ผู้โจมตีควบคุมเครื่องจากระยะไกล ในบริบท Malware"}, {"category": "Threats & Attacks", "abbr": "DoS", "full": "Denial of Service", "meaning": "การทำให้บริการไม่พร้อมใช้งาน"}, {"category": "Threats & Attacks", "abbr": "DDoS", "full": "Distributed Denial of Service", "meaning": "การทำให้บริการไม่พร้อมใช้งานโดยอาศัยหลายแหล่งโจมตี"}, {"category": "Threats & Attacks", "abbr": "XSS", "full": "Cross-Site Scripting", "meaning": "ช่องโหว่ที่ทำให้สคริปต์ที่ไม่พึงประสงค์รันในบริบทเว็บของผู้ใช้"}, {"category": "Threats & Attacks", "abbr": "SQLi", "full": "SQL Injection", "meaning": "การแทรกคำสั่ง SQL ผ่านข้อมูลนำเข้าที่จัดการไม่ปลอดภัย"}, {"category": "Threats & Attacks", "abbr": "RCE", "full": "Remote Code Execution", "meaning": "ความสามารถในการเรียกใช้โค้ดบนระบบจากระยะไกล"}, {"category": "Threats & Attacks", "abbr": "MITM", "full": "Man-in-the-Middle", "meaning": "การแทรกกลางการสื่อสารเพื่อดักหรือแก้ไขข้อมูล"}, {"category": "Threats & Attacks", "abbr": "IoC", "full": "Indicator of Compromise", "meaning": "หลักฐานหรือสัญญาณที่บ่งชี้ว่าอาจมีการบุกรุก เช่น Hash หรือ IP ที่เกี่ยวข้อง"}, {"category": "Threats & Attacks", "abbr": "TTP", "full": "Tactics, Techniques, and Procedures", "meaning": "รูปแบบยุทธวิธี เทคนิค และกระบวนการที่ผู้โจมตีใช้"}, {"category": "Vulnerability & Risk", "abbr": "CVE", "full": "Common Vulnerabilities and Exposures", "meaning": "รหัสอ้างอิงสาธารณะสำหรับช่องโหว่ที่ได้รับการระบุ"}, {"category": "Vulnerability & Risk", "abbr": "CVSS", "full": "Common Vulnerability Scoring System", "meaning": "ระบบให้คะแนนความรุนแรงทางเทคนิคของช่องโหว่"}, {"category": "Vulnerability & Risk", "abbr": "CWE", "full": "Common Weakness Enumeration", "meaning": "รายการจำแนกประเภทจุดอ่อนของซอฟต์แวร์และฮาร์ดแวร์"}, {"category": "Vulnerability & Risk", "abbr": "KEV", "full": "Known Exploited Vulnerabilities", "meaning": "ช่องโหว่ที่ทราบว่าถูกนำไปใช้โจมตีแล้ว"}, {"category": "Vulnerability & Risk", "abbr": "SLE", "full": "Single Loss Expectancy", "meaning": "มูลค่าความสูญเสียที่คาดว่าจะเกิดจากเหตุการณ์หนึ่งครั้ง"}, {"category": "Vulnerability & Risk", "abbr": "ALE", "full": "Annualized Loss Expectancy", "meaning": "มูลค่าความสูญเสียที่คาดต่อปี: SLE × ARO"}, {"category": "Vulnerability & Risk", "abbr": "ARO", "full": "Annualized Rate of Occurrence", "meaning": "อัตราการเกิดเหตุที่คาดต่อปี"}, {"category": "Vulnerability & Risk", "abbr": "EF", "full": "Exposure Factor", "meaning": "สัดส่วนมูลค่าทรัพย์สินที่คาดว่าสูญเสียจากเหตุการณ์หนึ่งครั้ง"}, {"category": "Vulnerability & Risk", "abbr": "SBOM", "full": "Software Bill of Materials", "meaning": "รายการส่วนประกอบและ Dependency ของซอฟต์แวร์"}, {"category": "Vulnerability & Risk", "abbr": "SAST", "full": "Static Application Security Testing", "meaning": "ทดสอบความปลอดภัยจากโค้ดหรืออาร์ติแฟกต์โดยไม่ต้องรันแอปพลิเคชัน"}, {"category": "Vulnerability & Risk", "abbr": "DAST", "full": "Dynamic Application Security Testing", "meaning": "ทดสอบความปลอดภัยของแอปพลิเคชันขณะทำงาน"}, {"category": "Business Continuity & Recovery", "abbr": "BCP", "full": "Business Continuity Plan", "meaning": "แผนให้ธุรกิจดำเนินงานต่อได้เมื่อเกิดเหตุหยุดชะงัก"}, {"category": "Business Continuity & Recovery", "abbr": "DRP", "full": "Disaster Recovery Plan", "meaning": "แผนกู้คืนระบบและบริการจากเหตุภัยพิบัติ"}, {"category": "Business Continuity & Recovery", "abbr": "BIA", "full": "Business Impact Analysis", "meaning": "วิเคราะห์ผลกระทบทางธุรกิจเมื่อระบบหรือกระบวนการหยุดชะงัก"}, {"category": "Business Continuity & Recovery", "abbr": "RTO", "full": "Recovery Time Objective", "meaning": "ระยะเวลาเป้าหมายที่ระบบต้องได้รับการกู้คืน"}, {"category": "Business Continuity & Recovery", "abbr": "RPO", "full": "Recovery Point Objective", "meaning": "ช่วงเวลาของข้อมูลสูญหายที่องค์กรยอมรับได้"}, {"category": "Business Continuity & Recovery", "abbr": "MTTR", "full": "Mean Time to Repair", "meaning": "เวลาเฉลี่ยที่ใช้ซ่อมระบบ ในบางบริบทใช้ Mean Time to Recover/Restore"}, {"category": "Business Continuity & Recovery", "abbr": "MTBF", "full": "Mean Time Between Failures", "meaning": "เวลาเฉลี่ยระหว่างความขัดข้องของอุปกรณ์หรือระบบที่ซ่อมได้"}, {"category": "Business Continuity & Recovery", "abbr": "SLA", "full": "Service Level Agreement", "meaning": "ข้อตกลงระดับการให้บริการระหว่างผู้ให้บริการและผู้รับบริการ"}, {"category": "Business Continuity & Recovery", "abbr": "UPS", "full": "Uninterruptible Power Supply", "meaning": "ระบบจ่ายไฟสำรองเมื่อแหล่งจ่ายหลักมีปัญหา"}, {"category": "Business Continuity & Recovery", "abbr": "HA", "full": "High Availability", "meaning": "การออกแบบเพื่อให้บริการมีความพร้อมใช้งานสูง"}, {"category": "Cloud & Endpoint", "abbr": "IaaS", "full": "Infrastructure as a Service", "meaning": "บริการโครงสร้างพื้นฐาน เช่น VM, Storage และ Network"}, {"category": "Cloud & Endpoint", "abbr": "PaaS", "full": "Platform as a Service", "meaning": "บริการแพลตฟอร์มสำหรับพัฒนาและรันแอปพลิเคชัน"}, {"category": "Cloud & Endpoint", "abbr": "SaaS", "full": "Software as a Service", "meaning": "บริการซอฟต์แวร์ที่พร้อมใช้งานผ่านเครือข่าย"}, {"category": "Cloud & Endpoint", "abbr": "IaC", "full": "Infrastructure as Code", "meaning": "การกำหนดและจัดการ Infrastructure ด้วยโค้ดหรือไฟล์ Configuration"}, {"category": "Cloud & Endpoint", "abbr": "BYOD", "full": "Bring Your Own Device", "meaning": "นโยบายอนุญาตใช้เครื่องส่วนตัวเพื่อทำงาน"}, {"category": "Cloud & Endpoint", "abbr": "MDM", "full": "Mobile Device Management", "meaning": "บริหารนโยบายและความปลอดภัยของอุปกรณ์เคลื่อนที่"}, {"category": "Cloud & Endpoint", "abbr": "UEM", "full": "Unified Endpoint Management", "meaning": "จัดการอุปกรณ์ปลายทางหลายประเภทจากศูนย์กลาง"}, {"category": "Cloud & Endpoint", "abbr": "CASB", "full": "Cloud Access Security Broker", "meaning": "ตัวกลางบังคับใช้นโยบายความปลอดภัยสำหรับการเข้าถึงบริการ Cloud"}, {"category": "Cloud & Endpoint", "abbr": "SASE", "full": "Secure Access Service Edge", "meaning": "แนวทางรวมบริการเครือข่ายและความปลอดภัยผ่านสถาปัตยกรรมแบบ Cloud"}, {"category": "Cloud & Endpoint", "abbr": "ZTNA", "full": "Zero Trust Network Access", "meaning": "ควบคุมการเข้าถึงแอปพลิเคชันตามตัวตนและบริบทโดยไม่เชื่อถือเครือข่ายโดยอัตโนมัติ"}];
+const LS="secplus_acronym_history_v1";
+const $=id=>document.getElementById(id);
+function node(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
+const categories=[...new Set(BANK.map(t=>t.category))];
+const shuffled=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function validHistory(h){return h&&typeof h.category==="string"&&Number.isFinite(h.time)&&Number.isInteger(h.total)&&h.total>0&&Number.isInteger(h.firstCorrect)&&h.firstCorrect>=0&&h.firstCorrect<=h.total&&Number.isInteger(h.mistakes)&&h.mistakes>=0}
+let history=[];
+try{const h=JSON.parse(localStorage.getItem(LS)||"[]");if(Array.isArray(h))history=h.filter(validHistory).slice(0,50)}catch{}
+let round=[],activeCategory="",selected=null,matched=new Set(),firstWrong=new Set(),mistakes=0,wrongRight=null,completed=false,byAbbr=new Map(),leftButtons=new Map(),rightButtons=new Map();
+function addCategoryOptions(select){select.replaceChildren();const all=node("option","รวมทุกหมวด");all.value="all";select.append(all);categories.forEach(c=>{const count=BANK.filter(t=>t.category===c).length;const opt=node("option",c+" ("+count+")");opt.value=c;select.append(opt)})}
+function categoryPool(value){return value==="all"?BANK:BANK.filter(t=>t.category===value)}
+function updateBankInfo(){const count=categoryPool($("category").value).length;const size=Math.min(Number($("roundSize").value),count);$("bankInfo").textContent="คลังคำย่อทั้งหมด "+BANK.length+" คำ • หมวดนี้ "+count+" คำ • รอบละ "+size+" คำ"}
+function feedback(text,kind=""){const box=$("feedback");box.textContent=text;box.className="feedback-bar"+(kind?" "+kind:"")}
+function makeButton(t,right){
+ const btn=node("button",undefined,"match-btn "+(right?"full":"abbr"));btn.type="button";
+ btn.append(node("span",right?t.full:t.abbr));btn.setAttribute("aria-label",right?t.full:t.abbr);
+ btn.addEventListener("click",()=>right?chooseFull(t.abbr):chooseAbbr(t.abbr));
+ return btn
+}
+function setButtonState(){
+ leftButtons.forEach((b,id)=>{b.className="match-btn abbr"+(matched.has(id)?" matched":selected===id?" selected":"");b.disabled=matched.has(id);b.setAttribute("aria-pressed",String(selected===id));});
+ rightButtons.forEach((b,id)=>{b.className="match-btn full"+(matched.has(id)?" matched":wrongRight===id?" error":"");b.disabled=matched.has(id);});
+}
+function progress(){
+ $("matchedCount").textContent=matched.size+"/"+round.length;
+ $("mistakes").textContent=String(mistakes);
+ const pct=round.length?Math.round(matched.size/round.length*100):0;
+ $("progressFill").style.width=pct+"%";$("progressBar").setAttribute("aria-valuenow",String(pct));
+}
+function renderRound(terms){
+ round=[...terms];selected=null;wrongRight=null;matched=new Set();firstWrong=new Set();mistakes=0;completed=false;
+ byAbbr=new Map(round.map(t=>[t.abbr,t]));leftButtons=new Map();rightButtons=new Map();
+ $("left").replaceChildren();$("right").replaceChildren();$("result").hidden=true;$("review").replaceChildren();
+ shuffled(round).forEach(t=>{const b=makeButton(t,false);leftButtons.set(t.abbr,b);$("left").append(b)});
+ shuffled(round).forEach(t=>{const b=makeButton(t,true);rightButtons.set(t.abbr,b);$("right").append(b)});
+ $("gameTitle").textContent="จับคู่คำย่อ — "+(activeCategory==="all"?"รวมทุกหมวด":activeCategory);
+ feedback("เลือกคำย่อทางซ้ายเพื่อเริ่ม");progress();setButtonState()
+}
+function startRound(){
+ activeCategory=$("category").value;
+ const pool=categoryPool(activeCategory);const size=Math.min(Number($("roundSize").value),pool.length);
+ renderRound(shuffled(pool).slice(0,size))
+}
+function restartRound(){renderRound(round)}
+function chooseAbbr(id){
+ if(completed||!byAbbr.has(id)||matched.has(id))return;
+ selected=selected===id?null:id;wrongRight=null;
+ feedback(selected?"เลือกชื่อเต็มของ "+selected+" ทางขวา":"เลือกคำย่อทางซ้ายเพื่อเริ่ม");
+ setButtonState()
+}
+function chooseFull(id){
+ if(completed||!byAbbr.has(id)||matched.has(id))return;
+ if(!selected){feedback("เลือกคำย่อทางซ้ายก่อน แล้วค่อยเลือกชื่อเต็ม");return}
+ if(selected!==id){
+   mistakes++;firstWrong.add(selected);wrongRight=id;
+   feedback("ยังไม่ถูก ลองหาชื่อเต็มของ "+selected+" อีกครั้ง","bad");setButtonState();progress();return;
+ }
+ const term=byAbbr.get(id);matched.add(id);selected=null;wrongRight=null;
+ feedback("✓ "+term.abbr+" = "+term.full+" — "+term.meaning,"good");setButtonState();progress();
+ if(matched.size===round.length)finishRound()
+}
+function finishRound(){
+ if(completed)return;completed=true;
+ const firstCorrect=round.length-firstWrong.size;
+ $("score").textContent=firstCorrect+" / "+round.length+" ("+Math.round(firstCorrect/round.length*100)+"%)";
+ $("scoreDetail").textContent="คะแนนจากการจับคู่ถูกตั้งแต่ครั้งแรก • จับคู่สำเร็จทั้งหมด "+round.length+" คำ • ตอบผิด "+mistakes+" ครั้ง";
+ const review=$("review");review.replaceChildren();
+ const trouble=round.filter(t=>firstWrong.has(t.abbr));
+ if(trouble.length){review.append(node("h3","คำที่ควรทบทวน"));trouble.forEach(t=>review.append(termItem(t)))}
+ else review.append(node("p","ยอดเยี่ยม! จับคู่ถูกทุกคำตั้งแต่ครั้งแรก"));
+ $("result").hidden=false;
+ const entry={time:Date.now(),category:activeCategory==="all"?"รวมทุกหมวด":activeCategory,total:round.length,firstCorrect,mistakes};
+ history.unshift(entry);history=history.slice(0,50);
+ try{localStorage.setItem(LS,JSON.stringify(history))}catch{$("scoreDetail").textContent+=" • ไม่สามารถบันทึกประวัติบนเบราว์เซอร์ได้"}
+ renderHistory()
+}
+function termItem(t){
+ const row=node("div",undefined,"list-item");
+ row.append(node("strong",t.abbr+" — "+t.full),node("p",t.meaning,"meaning"));
+ return row
+}
+function renderDictionary(){
+ const q=$("search").value.trim().toLowerCase(),cat=$("dictCategory").value;
+ const found=categoryPool(cat).filter(t=>[t.abbr,t.full,t.meaning].some(v=>v.toLowerCase().includes(q)));
+ $("dictList").replaceChildren();$("dictCount").textContent=found.length+" คำ";
+ found.forEach(t=>$("dictList").append(termItem(t)))
+}
+function renderHistory(){
+ const box=$("history");box.replaceChildren();$("clearHistory").disabled=!history.length;
+ if(!history.length){box.append(node("p","ยังไม่มีประวัติ","muted"));return}
+ history.slice(0,20).forEach(h=>{
+   const row=node("div",undefined,"history-item"),info=node("div");
+   info.append(node("span",h.category),node("div",new Date(h.time).toLocaleString("th-TH")+" • ผิด "+h.mistakes+" ครั้ง","muted"));
+   row.append(info,node("strong",h.firstCorrect+"/"+h.total+" ("+Math.round(h.firstCorrect/h.total*100)+"%)"));box.append(row)
+ })
+}
+$("newRound").addEventListener("click",startRound);$("nextRound").addEventListener("click",startRound);$("tryAgain").addEventListener("click",restartRound);
+$("category").addEventListener("change",updateBankInfo);$("roundSize").addEventListener("change",updateBankInfo);
+$("search").addEventListener("input",renderDictionary);$("dictCategory").addEventListener("change",renderDictionary);
+$("clearHistory").addEventListener("click",()=>{if(!confirm("ล้างประวัติการทบทวนคำย่อทั้งหมดบนเบราว์เซอร์นี้?"))return;try{localStorage.removeItem(LS)}catch{alert("ไม่สามารถล้างประวัติที่บันทึกไว้ได้");return}history=[];renderHistory()});
+addCategoryOptions($("category"));addCategoryOptions($("dictCategory"));$("category").value=categories[0];$("dictCategory").value="all";$("totalTerms").textContent=String(BANK.length);
+updateBankInfo();startRound();renderHistory();renderDictionary();
+</script></body></html>
